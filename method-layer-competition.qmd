@@ -136,7 +136,7 @@ def demand_surface(respondents, grid_own, grid_riv):
 
 Two behaviours in that function are doing real work. Above a respondent's own maximum they buy nothing, rather than a negative quantity that a fitted line would produce. And the rival's price stops mattering above *the rival's* maximum: once someone would not buy the rival at any price they are already fully yours, and pushing the rival's price higher cannot move them again. A linear form extrapolates substitution past that point and overstates it.
 
-**Yes/no: the net-surplus choice rule.** Two willingness-to-pay figures are enough on their own; no quantity scenarios are needed.
+**Yes/no: the net-surplus choice rule.** This is what Competition Analytics implements, and it builds the entire surface from the two willingness-to-pay figures.
 
 ```python
 def q_yes_no(respondents, p_own, p_riv):
@@ -149,6 +149,8 @@ def q_yes_no(respondents, p_own, p_riv):
         elif so == sr:   total += 0.5    # indifferent
     return total
 ```
+
+**Be clear about what this rule does and does not do.** It *imposes* a substitution structure rather than measuring one. The respondent is assumed to take whichever product leaves them the larger positive surplus, and `d` then follows from the joint distribution of the two valuations together with that assumption — no answer anyone gave about the rival's price enters the calculation at all. **The four would-you-buy answers collected at C1 are the measurement, and their role here is to test this rule rather than to feed it.** A respondent whose condition 1 answer contradicts their own two stated maxima has told you the surplus assumption does not describe them. Report the share who do, and present a `d` obtained this way as a modelled quantity rather than an observed one.
 
 **Build the surface at the prices respondents named**, not on a grid you invent: the distinct willingness-to-pay values for each product, which is where the evidence is. An evenly spaced grid weights the sparse tail as heavily as the dense middle and moves the answer — on the shipped yes/no data a \$25 grid returns an equilibrium price 1.2% low and profit 6% low against the respondents' own prices.
 
