@@ -4,6 +4,7 @@ Published with the book. Fetch them directly, or hand a URL to an assistant:
 
 - <https://ea.nilehatch.com/data/dorsal.csv>
 - <https://ea.nilehatch.com/data/muscle-cola-how-many-demand.csv>
+- <https://ea.nilehatch.com/data/muscle-cola-merged.csv>
 - <https://ea.nilehatch.com/data/dp_vp.csv>
 - <https://ea.nilehatch.com/data/fresh-prep_fast-food.csv>
 
@@ -11,7 +12,7 @@ The two generators are published alongside them — `simulate-dorsal.R` and
 `simulate-dp-vp.R` — so that what is simulated can be inspected rather than taken on
 trust.
 
-Four datasets from student and founder projects, kept here so a reader can run the
+Five datasets from student and founder projects, kept here so a reader can run the
 method before they have evidence of their own. They are **somebody else's ventures**.
 The numbers you get from them are that venture's numbers, not yours, and the point of
 running them is to see what correct output looks like at each stage.
@@ -24,6 +25,7 @@ difference.
 | file | responses |
 |---|---|
 | `muscle-cola-how-many-demand.csv` | **collected.** Real respondents, real answers |
+| `muscle-cola-merged.csv` | **collected.** The same survey plus two more on the same product |
 | `fresh-prep_fast-food.csv` | **collected.** BYU undergraduates |
 | `dp_vp.csv` | **simulated.** See `simulate-dp-vp.R` |
 | `dorsal.csv` | **simulated.** See `simulate-dorsal.R` |
@@ -44,7 +46,8 @@ teaching archive follow earlier versions of the elicitation and will not run cle
 | file | demand | market | what it exercises |
 |---|---|---|---|
 | `dorsal.csv` | yes/no | single firm | the simplest possible case: one WTP column |
-| `muscle-cola-how-many-demand.csv` | how-many | single firm | the three-anchor elicitation |
+| `muscle-cola-how-many-demand.csv` | how-many | single firm | the three-anchor elicitation, and the screener |
+| `muscle-cola-merged.csv` | how-many | single firm | the same, with a larger sample |
 | `dp_vp.csv` | yes/no | competitive | two products, two WTPs |
 | `fresh-prep_fast-food.csv` | how-many | competitive | the full four-scenario design |
 
@@ -66,10 +69,11 @@ is seeded, so the file and the latent values behind it can both be reproduced.
 **`muscle-cola-how-many-demand.csv`** — a protein cola. The three anchors are `quantity_at_P0`
 (cans per week if permanently free), `wtp` (the most they would pay for one can), and `quantity`
 (cans per week at that price). `rating` is appeal from 1 to 10, and the remaining columns are
-segmentation. n = 24, of whom **2 would pay nothing** and 1 would take none even at zero.
+segmentation. Twenty-seven rows, 24 usable, of whom **2 would pay nothing** and 1 would take none even at zero.
 
-Twenty-seven people started the survey. Three neither supplement protein nor aspire to, so the
-screener ended it for them and they are not in the file. One open-ended question was left out.
+Three respondents neither supplement protein nor aspire to, so the screener ended the survey for
+them. Their rows are kept, with the later answers blank, so a reader can practice the screen. Drop
+them before estimating anything. One open-ended question was left out of the file.
 
 Twenty-four is a small sample. Use it to check your arithmetic, not as a model of how many
 responses to collect.
@@ -78,6 +82,13 @@ responses to collect.
 column was. Its `quantity_at_P0` column was not: it was exactly twice `quantity` for every
 respondent, left over from testing the code. `quantity` was also the answer at a price of \$0.50
 rather than at the respondent's own maximum. Do not use it.
+
+**`muscle-cola-merged.csv`** — those 24 usable responses plus 19 from two student surveys of the same
+product, used with the students' permission. n = 43. Only the columns all three surveys share are
+here: `rating`, `wtp`, `quantity`, `quantity_at_P0`, and `source`, which says which survey a row came
+from. Nothing was estimated or filled in. The three surveys described the product and worded the
+questions a little differently, though all three asked for cans per week. Two rows from the second
+survey were left out because they had prices and quantities but no timestamp and no other answers.
 
 **`dp_vp.csv`** — two travel backpacks, Dorsal Pack and Versa Pack. `dp` and `vp` are the
 respondent's maximum for each, and `security_preference` is a 0–10 attitude item. n = 110.

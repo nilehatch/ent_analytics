@@ -17,8 +17,8 @@ which point the prompt was doing nothing. So here is the code. Lift a block, cha
 names, run it.
 
 **Every block below runs on [`muscle-cola-how-many-demand.csv`](https://ea.nilehatch.com/data/muscle-cola-how-many-demand.csv)**,
-the practice dataset used throughout the book: 24 respondents, a protein cola, quantities in cans
-per week. Twenty-four is enough to check your arithmetic and too few to commit money on. The printed numbers are what you should see. If
+the practice dataset used throughout the book: a protein cola, quantities in cans per week. Twenty-seven people started
+the survey and 24 passed the screener. Twenty-four is enough to check your arithmetic and too few to commit money on. The printed numbers are what you should see. If
 yours differ, the difference is in your setup and it is worth finding before you trust the method
 on data whose answer you do not know.
 
@@ -62,13 +62,16 @@ So the rule is: **a blank means whatever your form made it mean.**
 |---|---|---|
 | The form branched past the question | zero | keep the respondent |
 | The question was optional and they skipped it | missing | drop the respondent from that analysis, and report how many |
+| The screener ended the survey | outside your population | drop the respondent, and report how many |
 | You do not know which | missing | drop, report, and fix the instrument before the next fielding |
 
 **And the design rule that makes this nearly moot:** make the valuation questions required, with
 zero explicitly permitted. Then blanks should not occur at all, and any that do came from a branch.
 
-`muscle-cola-how-many-demand.csv` has no blanks in these three columns. Both respondents who would
-pay nothing typed a zero, so nothing in this appendix depends on the rule above — but your own data will.
+`muscle-cola-how-many-demand.csv` has three rows with blanks in these columns, all from the screener.
+Those three people neither supplement protein nor want to, so the survey ended for them. Drop them
+first. In the 24 rows that remain there are no blanks, and both respondents who would pay nothing
+typed a zero.
 
 ::: {.panel-tabset group="language"}
 
@@ -82,7 +85,11 @@ def num(x):
     x = (x or "").strip()
     return float(x) if x else None
 
-rows = list(csv.DictReader(open("muscle-cola-how-many-demand.csv")))
+raw = list(csv.DictReader(open("muscle-cola-how-many-demand.csv")))
+len(raw)                                   # 27  everyone who started
+
+# The screen: supplements protein now, or wants to.
+rows = [r for r in raw if r["supplements_protein"] == "Yes" or r["aspires_to_supplement"] == "Yes"]
 cols = ("wtp", "quantity", "quantity_at_P0")
 blanks = {c: sum(1 for r in rows if num(r[c]) is None) for c in cols}
 blanks                                     # {'wtp': 0, 'quantity': 0, 'quantity_at_P0': 0}
@@ -103,12 +110,17 @@ statistics.median([w for w in wtp if w > 0])   # 2.5
 ```r
 library(dplyr); library(readr); library(tidyr); library(purrr)
 
-d <- read_csv("muscle-cola-how-many-demand.csv", show_col_types = FALSE) |>
+raw <- read_csv("muscle-cola-how-many-demand.csv", show_col_types = FALSE)
+nrow(raw)                # 27  everyone who started
+
+# The screen: supplements protein now, or wants to.
+d <- raw |>
+  filter(supplements_protein == "Yes" | aspires_to_supplement == "Yes") |>
   select(wtp, quantity, q0 = quantity_at_P0) |>
   mutate(across(everything(), as.numeric))
 
 # Count the blanks before deciding anything about them.
-summarise(d, across(everything(), ~ sum(is.na(.x))))   # 0, 0, 0 in this file
+summarise(d, across(everything(), ~ sum(is.na(.x))))   # 0, 0, 0 after the screen
 
 nrow(d)                  # 24
 sum(d$wtp <= 0)          # 2  typed zeros, and they stay
@@ -122,7 +134,7 @@ median(d$wtp[d$wtp > 0]) # 2.5
 
 ## Clean what came back {#sec-cl-clean}
 
-The practice file is tidy. **Your export will not be.** It arrives with the screener questions
+The practice file needs one cleaning step, the screen. **Your export will need more.** It arrives with the screener questions
 still in it, the open-text answers, prices typed as `$12`, `about 10`, `12-15` and `free`, and
 respondents who should never have passed the screen. This section is the one that decides whether
 everything after it means anything, and it is mechanical rather than clever.
@@ -458,21 +470,43 @@ commitment.
 
 ## What to expect on yes/no data {#sec-cl-yesno-fit}
 
-The same three fits run on a yes/no staircase, with one difference worth knowing in advance.
+The same three fits run on a yes/no staircase, and **the sigmoid is usually the one to defend.** A
+staircase already has its shape: nearly everyone buys at the lowest prices, buyers leave quickly
+through the middle, and a few hold on at the top.
 
-A logistic needs a flat shoulder at low prices before it bends, so that its ceiling and its bend
-can be told apart. Horizontal summation usually produces that shoulder. A yes/no staircase produces
-it only when few respondents name zero or something close to it.
+On this dataset's yes/no curve the sigmoid returns R² 0.991, the linear fit 0.957, and the
+exponential 0.510. A head count does not decay exponentially.
 
-This dataset has it. Two of 24 would pay nothing, the sigmoid returns R² 0.991, and **its ceiling
-lands at 23.7 when 24 people were observed at a price of zero.** The linear fit is behind it at R²
-0.957. The exponential does worst, R² 0.510, because a head count does not decay exponentially.
+**Sometimes the sigmoid will not converge.** That happens when the curve has no flat stretch at low
+prices, because buyers start leaving at the first few dollars. The solver then has nothing to fix
+the ceiling with. Report it, and use whichever of the other two follows the points.
 
-When a large share of respondents name zero, the staircase drops at once, the shoulder disappears,
-and the ceiling can land well away from the head count while R² still looks respectable.
+## Check the low end {#sec-cl-low-end}
 
-So on yes/no data: fit all three, and **compare the sigmoid's ceiling with the number of people you
-observed at zero before you defend it.** If they disagree, the plain line is the safer description.
+A high R² can hide a curve that is wrong where prices are low. So **read each curve's quantity at a
+price of zero, and at one or two low prices, and compare it with what you observed.** On the
+practice data, in cans per week:
+
+| price | observed | linear | exponential | sigmoid |
+|---|---|---|---|---|
+| \$0.00 | 173.0 | 154.8 | 286.4 | 171.2 |
+| \$0.50 | 147.8 | 136.0 | 181.0 | 150.6 |
+| \$1.00 | 124.6 | 117.3 | 114.4 | 123.4 |
+
+The exponential is the usual casualty. Its value at zero is finite, but it keeps climbing as the
+price falls, where real demand levels off because people have had enough. Here it promises 66% more
+cans at zero than anyone asked for. The linear fit misses in the other direction.
+
+Two cautions keep this check honest.
+
+**Compare the curve's value at zero, not the sigmoid's ceiling.** The ceiling, `L`, is the level the
+curve approaches at prices below zero, so it can sit above anything you observed without being
+wrong. Here `L` is 204.8 and the curve at zero is 171.2.
+
+**Zero is an unusual price.** Respondents whose maximum is zero count there and nowhere else, and
+under yes/no demand the count at zero is simply everyone who passed the screen. If a curve misses at
+zero but matches at the next few prices, it may still be fine at the prices you would charge. If it
+misses at all of them, do not use it there.
 
 ## Look at it {#sec-cl-plot}
 
