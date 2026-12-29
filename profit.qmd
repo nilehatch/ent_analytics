@@ -79,7 +79,7 @@ Growth describes motion. Profit describes value. Only the second justifies a com
 **Growth** — change over time in some quantity: customers, revenue, usage, share. Which quantity is rarely specified, and none of them is surplus.
 :::
 
-The substitution happens because profit is hard to see early and growth is easy. Before revenue exists, profit has to be reasoned about conditionally, while growth can be observed on a dashboard this week. So growth becomes evidence that profit will follow, which it is not. Growth amplifies whatever economics already exist, in the same way [scaling](scale.qmd) does, and for the same reason: neither creates surplus that the structure was not already producing.
+The substitution happens because profit is hard to see early and growth is easy. Before revenue exists, profit has to be reasoned about conditionally, while growth can be observed on a dashboard this week. So growth becomes evidence that profit will follow, which it is not. Growth can spread a commitment over more sales, in the same way [scaling](scale.qmd) does, and it has the same limit: neither repairs a sale that loses money.
 
 Which brings up the most persistent story in entrepreneurship — *we will focus on growth and figure out profit later*. Sometimes that is right. It is right when the cost structure genuinely improves with volume, when prices can eventually rise without destroying demand, or when the fixed costs are front-loaded and bounded. Each of those is a specific, checkable claim about your own numbers.
 

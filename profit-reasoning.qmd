@@ -125,7 +125,7 @@ Fragile profit is more dangerous than impossible profit for a plain reason. Impo
 
 The instinct fragility triggers is to optimize — profit is positive somewhere, so find the best price. Optimization sharpens the edge without widening it. Before asking where profit is highest, the question worth asking is whether profit exists across a wide enough range of beliefs to justify committing, which is a question about robustness.
 
-Fragility is sometimes fixable. Delaying a fixed commitment lowers the bar the venture has to clear. Converting a fixed cost to a variable one trades peak profit for a wider profitable band. Narrowing to a denser, more reachable population raises achievable penetration. Each of those widens the band rather than raising the peak, which is the right trade when the band is what is threatening you.
+Fragility is sometimes fixable. Delaying a fixed commitment lowers the bar the venture has to clear. Converting a fixed cost to a variable one trades peak profit for a smaller loss if the buyers do not come, though it can narrow the band. Narrowing to a denser, more reachable population raises achievable penetration. None of those is a better price. Each changes what happens when you are wrong, which is the right thing to work on when being wrong is what is threatening you.
 
 And sometimes fragility is simply the answer: the venture is too exposed to commit to yet.
 
@@ -191,8 +191,9 @@ viewof fc  = Inputs.range([0, 500000], {value: 160000, step: 10000, label: "Comm
 
 ```{ojs}
 //| echo: false
-slope = 1.4
-Qof = p => Math.max(0, mkt - slope * p)
+// Market size multiplies the whole curve; the highest price anyone pays stays put.
+choke = 1300 / 1.4
+Qof = p => Math.max(0, mkt * (1 - p / choke))
 Piof = p => p * Qof(p) - (fc + uc * Qof(p))
 
 grid = d3.range(0, 901, 3)
@@ -251,9 +252,9 @@ Plot.plot({
 })
 ```
 
-Start by lowering the market size. The curve sinks bodily until no price clears zero, which is the scale cause of impossible profit — the demand shape is unchanged and there are simply not enough buyers to carry the commitment.
+Start by lowering the market size. The curve sinks until no price clears zero, which is the scale cause of impossible profit — what each person would pay is unchanged and there are simply not enough buyers to carry the commitment.
 
-Put it back and raise the unit cost instead. The curve flattens and drops as contribution per unit disappears. That is the cost cause, and it behaves differently: raising price no longer helps, because the problem travels with every unit you sell.
+Put it back and raise the unit cost instead. The curve flattens and drops as contribution per unit disappears. That is the cost cause, and it behaves differently: raising price helps and does not help enough, because the problem travels with every unit you sell.
 
 Now watch the commitment, which is the slider worth spending time on. Raising $\mathsf{f}$ shifts the whole curve down without changing its shape at all, narrowing the profitable band from both ends at once. The starting position sits deliberately on a boundary: one step down and the reading turns robust, two steps up and profit is gone entirely. A thirty-thousand-dollar decision moves this venture across all three readings.
 

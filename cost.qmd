@@ -77,7 +77,7 @@ Which suggests a test worth applying to any commitment before making it. Your pr
 
 So ask which term this moves, and by how much. Most commitments answer immediately. Equipment that halves the labor in each unit moves $\mathsf{c}$. A certification that lets you sell to hospitals at all moves $\mathsf{q}$. A finish customers will pay more for moves $\mathsf{p}$.
 
-The interesting cases are the ones where part of the spending answers and part of it does not. A building with your name on the front may genuinely cost less to occupy than the lease it replaces, and that part moves $\mathsf{c}$. The name on the front moves nothing. An advertisement in an expensive slot buys reach, which moves $\mathsf{q}$, and it also buys the feeling of being the sort of company that advertises in that slot, which lands on no term at all.
+The interesting cases are the ones where part of the spending answers and part of it does not. A building with your name on the front may genuinely cost less to occupy than the lease it replaces, and that part lowers $\mathsf{f}$ itself. The name on the front moves nothing. An advertisement in an expensive slot buys reach, which moves $\mathsf{q}$, and it also buys the feeling of being the sort of company that advertises in that slot, which lands on no term at all.
 
 That unassignable remainder is what people are pointing at when they call something a vanity project, and naming it this way makes it measurable rather than moral. Instead of asking whether a commitment is indulgent, which is a judgment about character, you ask what fraction of it lands on a term in the equation and treat the rest as what it is: consumption, bought by a venture that has not yet shown it can afford any.
 
@@ -231,7 +231,7 @@ Demand and cost only mean something together, and what they mean together is pro
 Your AI will sort your costs into two columns and hand them back, and the sorting will look authoritative. It is a judgment, and it is yours. Check three things before the numbers go anywhere.
 
 - **Walk the variable column item by item and ask what triggers it.** One more sale, or the passage of a month? A baker on salary is not a variable cost however the accounting treats them; the flour is.
-- **Walk the fixed column and ask what is actually committed.** Signed, ordered, leased. A cost you could still avoid is a plan, not a commitment, and it does not belong in $\mathsf{f}$ yet.
+- **Walk the fixed column and ask what going ahead would commit.** Signing, ordering, leasing. A cost you could still skip after saying yes is a plan, not a commitment, and it does not belong in $\mathsf{f}$ yet.
 - **Name what would have to happen for one fixed item to become avoidable.** If nothing would, you have found the part of the structure you cannot design around.
 
 If you cannot do all three, what you have is a budget rather than a cost structure — and the difference shows up later, as a break-even that was never real.
