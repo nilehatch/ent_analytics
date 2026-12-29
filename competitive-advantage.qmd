@@ -96,7 +96,7 @@ Some, never all, and the fraction is not yours to choose. Differentiating the eq
 
 $$ \frac{\partial \mathsf{p_i}}{\partial \mathsf{c_i}} \;=\; \frac{1}{2}\left(1 - \frac{\mathsf{d_i d_j}}{4\,\mathsf{b_i b_j}}\right)^{-1} $$
 
-which sits at exactly one half when the two firms are unconnected, and climbs toward one as the coupling between them tightens. Two isolated firms each keep half of any cost saving as margin. Two tightly coupled ones keep almost none of it, because a cost advantage you pass into price pulls your rival's best response down, which pulls yours down again.
+which sits at exactly one half when the two firms are unconnected, and climbs as the coupling between them tightens, to two thirds when switching is as large as each firm's own-price loss. Two isolated firms each keep half of any cost saving as margin. Two tightly coupled ones keep about a third, because a cost advantage you pass into price pulls your rival's best response down, which pulls yours down again.
 
 Whether your margin widens at all turns on the same quantity. It widens when $\mathsf{d_i d_j < 2\,b_i b_j}$ and shrinks when the inequality runs the other way, so the sign of the thing depends on a product of four parameters, only two of which are yours. In practice it will widen: shrinking requires cross-price effects so strong that one firm raising its price *grows* the whole market, which is a sign the demand system was estimated badly rather than a market anyone has met. The useful part is not the sign. It is that how much of a cost advantage survives to your bottom line is set by how tightly you are coupled to a rival, and you can compute it from four numbers you already have.
 :::
@@ -124,7 +124,7 @@ $$\mathsf{q_{hy} = \phantom{-}4.57 - 3.50\,p_{hy} + 0.55\,p_{sc}}$$
 
 with variable costs of \$0.75 for Smart Cookie and \$0.50 for Hogi Yogi.
 
-Read the asymmetries before reading the outcome. Hogi Yogi does have the cost advantage, by twenty-five cents a unit. But its customers are *more* price-sensitive, not less: 3.50 against Smart Cookie's 2.16. And the switching is wildly lopsided. When Hogi Yogi raises price, 5.57 units of demand move to Smart Cookie. When Smart Cookie raises price, 0.55 move the other way — a tenth as much.
+Read the asymmetries before reading the outcome. Hogi Yogi does have the cost advantage, by twenty-five cents a unit. But its customers are *more* price-sensitive, not less: 3.50 against Smart Cookie's 2.16. And the switching is wildly lopsided. When Hogi Yogi raises price by a dollar, Smart Cookie gains 5.57 units of demand. When Smart Cookie does the same, Hogi Yogi gains 0.55 — a tenth as much.
 
 Solving for where the two best responses cross gives prices of \$1.53 and \$1.02, and monthly contribution per customer of \$1.33 and \$0.96. The predicted prices came within pennies of what the two shops were actually charging.
 
@@ -166,11 +166,15 @@ That case is small enough to see all the way through, and the same structure app
 Twice, at wildly different scales, the firm with the cost advantage lost. That is not a coincidence and it is not a rule that cost never matters. It is what happens when a cost advantage of one size meets demand-side insulation of a larger one.
 
 ::: {.limit}
-**One thing to notice about the Smart Cookie estimates**
+**Two things to notice about the Smart Cookie estimates**
 
 The intercept for Smart Cookie is negative, which read literally says that at a price of zero, demand is below nothing. That is not a finding about ice cream. It is a straight line being extended past the prices anyone was ever charged, which is the caution from [estimating demand](estimating-demand.qmd) arriving in a real dataset.
 
 It does no damage here because the equilibrium sits inside the range where the data actually lives. It would do damage the moment anyone used this system to ask about a price of fifty cents. A fitted parameter is trustworthy over the prices you observed and is a guess everywhere else, and that remains true when the fit is excellent.
+
+The switching term is the other oddity. When Hogi Yogi raises its price by a dollar it loses 3.50 units, and Smart Cookie gains 5.57. Customers who left one shop cannot account for more than they took with them, so 5.57 is too large to be switching alone.
+
+Both oddities have a likely source in the survey. It asked 98 students about only four pairs of prices, and Smart Cookie was mostly expensive when Hogi Yogi was cheap. With prices moving in opposite directions, the arithmetic has trouble separating the effect of one from the effect of the other. Refit the same answers so that Smart Cookie cannot gain more than Hogi Yogi loses, and the fit is barely worse and the negative intercept disappears. Smart Cookie still earns more, by about five cents instead of thirty-six. So trust the direction of this result, and not its size.
 :::
 
 ## What Makes an Advantage Durable

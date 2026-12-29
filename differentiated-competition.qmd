@@ -73,9 +73,9 @@ map_dfr(c(0.3, 0.6, 1.1, 1.6, 1.9), function(di) {
   gt_itwd(padding = 4, width = 85)
 ```
 
-Read the first and last rows. Same appeal, same price sensitivity, same costs, and the same total amount of switching in the market. The only difference is which way the customers flow. Your profit runs from about \$326,000 to about \$1.3 million, a swing of nearly a million dollars, and every row has an identical-looking demand equation of your own.
+Read the first and last rows. Same appeal, same price sensitivity, same costs, and the same total amount of switching in the market. The only difference is which way the customers flow. Your profit runs from about \$326,000 to about \$1.3 million, a swing of nearly a million dollars.
 
-That is what one equation hides. Substitution is not a quantity. It is a direction, and it has two of them.
+Your own equation shows you only half of what changed between those rows. That is what one equation hides. Substitution is not a quantity. It is a direction, and it has two of them.
 
 ## Your Best Response
 
@@ -207,14 +207,14 @@ html`<div style="font-size:15px;margin:.2rem 0 .5rem 0;color:#1F2937">${
 }
 ```
 
-Lower your price sensitivity and your line swings outward: at every rival price you can charge more, and the intersection slides up and to the right. Raise the customers you gain and the same thing happens more gently. Raise the customers you lose and it works against you, because that slider belongs to their equation rather than yours.
+Lower your price sensitivity and your line swings outward: at every rival price you can charge more, and the intersection slides up and to the right. Raise the customers you gain and the same thing happens more gently. Raise the customers you lose and something less obvious happens, because that slider belongs to their equation rather than yours. They can charge more, so you can too, and your profit rises. Theirs rises further, and it is your *relative* position that gets worse.
 
 Push far enough and the two lines stop crossing inside the picture. That is not a drawing error. The equilibrium is still there, and the readout will still name a price for it; it has simply run off the top of the window, and the prices and profits it reports have stopped describing any market you would recognize. Whether an equilibrium can vanish outright is a separate question, and a real one.
 
 ::: {.limit}
 **What this model cannot tell you**
 
-The best-response lines only cross when differentiation is strong enough relative to switching — formally when $\mathsf{(d_i/2b_i)(d_j/2b_j) < 1}$. Past that point the arithmetic has no equilibrium to report, which is the model's way of saying that products this substitutable do not settle at a price. That is the price war of the last chapter, arriving as a mathematical fact rather than a story.
+The best-response lines only cross when differentiation is strong enough relative to switching — formally when $\mathsf{(d_i/2b_i)(d_j/2b_j) < 1}$. Past that point each firm's best answer to the other keeps rising and the arithmetic has no equilibrium to report. No market behaves that way. It means the switching terms are too large for the own-price terms beside them, so the estimates cannot be right and the evidence needs another look. It is not the price war of the last chapter, which runs the other way, down toward cost.
 
 A second boundary is easier to walk into. It is tempting to treat $\mathsf{d}$ as a differentiation dial and turn it up for both firms at once, but doing that while holding $\mathsf{a}$ and $\mathsf{b}$ fixed quietly enlarges the whole market, because at equal prices demand becomes $\mathsf{a - (b - d)p}$. Turn the dial far enough and the model reports prices and profits that no market has ever produced. That is the instrument rather than the world.
 
@@ -233,7 +233,7 @@ Differentiation is not one number. It is a claim about customers, and it shows u
 
 **It shows up as $\mathsf{a_i}$**, the size of your appeal. Real, and the least distinctive of the three, because a bigger $\mathsf{a}$ is closer to being better known than to being harder to leave.
 
-What differentiation is *not* is a story about your product. It is a set of claims about behavior, and every one of them is measurable: how much do you lose when you raise your price, how much do you gain when they raise theirs, and how much do you lose when they cut. Those are three different experiments, and they are what the next chapter is about.
+What differentiation is *not* is a story about your product. It is a set of claims about behavior, and every one of them is measurable: how much do you lose when you raise your price, how much do you gain when they raise theirs, and how many of the customers you lose go to them rather than nowhere. Those are three different questions, and they are what the next chapter is about.
 
 ::: {.threshold}
 **Before you accept an equilibrium**
@@ -266,7 +266,7 @@ Now answer two separate questions and resist the urge to merge them. If they rai
 
 Most people find one of those numbers is much easier to guess than the other, and most people find the honest answers are not equal. Whichever direction is larger is the direction your market is actually differentiated in, and it may not be the direction you have been telling yourself.
 
-Then the harder one. If you raised your price ten percent and your rival did nothing at all, how much of your volume would you keep? That number is $\mathsf{b_i}$ in plain language, and it is the closest thing to a measure of whether your differentiation is real.
+Then the harder one. If you raised your price ten percent and your rival did nothing at all, how much of your volume would you lose? That loss is $\mathsf{b_i}$ at work, and it is the closest thing to a measure of whether your differentiation is real.
 :::
 
 ::: {.key-action}

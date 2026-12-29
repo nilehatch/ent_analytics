@@ -198,11 +198,13 @@ $$\mathsf{\pi = (P - c)Q - f = -f}$$
 
 You sell the entire time and never recover a dollar of what you committed.
 
+That cannot last. Firms that lose their whole commitment every period leave, or never enter, and price climbs until it covers the full cost of the ones that remain, commitments included. There it stops, because any higher price invites somebody back in. Profit settles at zero.
+
 ## Zero Profit Does Not Mean Zero Income
 
 That result confuses people, and the confusion is worth clearing up because it is the reason the pattern keeps catching founders who are paying attention.
 
-**Economic profit** of zero does not mean nothing lands in your pocket. A firm pricing at cost can still generate accounting income, pay a salary, run cash through the business, and look busy and even successful from outside. What it cannot do is earn a return above what the same capital, time, and risk would have earned somewhere else.
+**Economic profit** of zero does not mean nothing lands in your pocket. A firm pricing at full cost can still generate accounting income, pay a salary, run cash through the business, and look busy and even successful from outside. What it cannot do is earn a return above what the same capital, time, and risk would have earned somewhere else.
 
 ::: {.column-margin .def-margin}
 **Economic profit** — what is left after the return you could have earned elsewhere with the same capital, time and risk. Accounting income can be healthy while this is zero.

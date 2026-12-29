@@ -122,11 +122,11 @@ And the gap between the two firms, the thing Hogi Yogi was actually trying to cl
 
 That result is not a quirk of these numbers. It follows directly from the asymmetry [the differentiation chapter](differentiated-competition.qmd) made the center of the argument.
 
-The campaign puts more people in the market for an ice cream sandwich. Those people then face two prices. And this pair of firms has wildly lopsided switching: when Hogi Yogi's price rises, 5.57 units of demand move toward Smart Cookie, while a rise in Smart Cookie's price sends only 0.55 back the other way.
+The campaign puts more people in the market for an ice cream sandwich. Those people then face two prices. And this pair of firms has wildly lopsided switching: when Hogi Yogi's price rises by a dollar, Smart Cookie gains 5.57 units of demand, while the same rise in Smart Cookie's price gives Hogi Yogi only 0.55.
 
 So expanding the pool hands the differentiated firm most of the expansion. Worse for Hogi Yogi, the extra demand lets *it* raise price from \$1.02 to \$1.18, and every cent of that rise pushes customers toward the rival, whose own best response is to raise price too, from \$1.53 to \$1.74. Both firms end up charging more and selling more, and the one with the loyal customers captures most of it.
 
-The lesson is not that Hogi Yogi should skip the campaign. It should buy it; seventy-eight cents is seventy-eight cents. The lesson is that *a move that improves your position and a move that closes a gap are different moves*, and reach is the first kind. Buying reach in a market where you are the substitutable firm subsidizes the firm you are trying to catch.
+The lesson is not that Hogi Yogi should skip the campaign. It should buy it; seventeen cents is seventeen cents. The lesson is that *a move that improves your position and a move that closes a gap are different moves*, and reach is the first kind. Buying reach in a market where you are the substitutable firm subsidizes the firm you are trying to catch.
 
 Closing that gap would require moving $\mathsf{b}$ or the $\mathsf{d}$s — making Hogi Yogi's own customers less willing to leave. That is a different and more expensive campaign, and no amount of the cheap kind adds up to it.
 
