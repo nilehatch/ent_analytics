@@ -71,7 +71,7 @@ Whether that structure is a trap depends entirely on what the campaign costs, an
 
 For both firms to buy, the gain has to exceed the cost in every situation. The smallest of those gains is Smart Cookie's seventeen cents when Hogi Yogi is already advertising. So the campaign has to cost **less than about seventeen cents** before both firms want it regardless of what the other does.
 
-At the fifty cents the last chapter's agency charged, nobody buys this one. Smart Cookie declines, Hogi Yogi declines, and the comparative campaign never happens. The expensive poaching campaign is not a trap because it is not tempting.
+At the fifty cents the last chapter's agency charged, only Hogi Yogi buys this one. It gains fifty-eight cents and clears about eight. Smart Cookie would gain eighteen at most, so it declines whatever Hogi Yogi does. The expensive poaching campaign is not a trap, because it does not tempt both of them.
 
 Make it cheap, though, and the structure bites.
 
@@ -318,7 +318,7 @@ The boundaries all slope the same way. A more effective campaign is worth more, 
 
 What differs between the two campaigns is what lies at the bottom, and seeing it takes one click: set the **Campaign** control above to *reach* and watch the map redraw. The cheap end is now entirely green, because when advertising expands the market, both firms buying it is a good outcome at every effectiveness. Switch to comparative and a band of salmon opens along the bottom, and that band *is* the trap. It sits at low costs, which is the corollary this chapter has already stated and the map now makes geographic: the cheaper a redistributive campaign gets, the more certainly both firms buy it and the more certainly both regret it.
 
-Above that band, under either campaign, is the region where only one firm advertises, and above that the region where nobody does. Notice which firm it is, because it changes. Under reach it is Smart Cookie, because the differentiated firm captures more of any expansion and can therefore justify a higher cost for it. Under comparative it is Hogi Yogi, because the firm with more to gain from poaching is the one with fewer customers to lose.
+Above that band, under either campaign, is the region where only one firm advertises, and above that the region where nobody does. Notice which firm it is, because it changes. Under reach it is Smart Cookie, because the differentiated firm captures more of any expansion and can therefore justify a higher cost for it. Under comparative it is Hogi Yogi, because poaching backfires on Smart Cookie. Take customers from Hogi Yogi and Hogi Yogi cuts its price, and Smart Cookie's demand is so exposed to that price that most of the gain goes back.
 
 The absences say as much as the regions. Smart Cookie never advertises alone under a comparative campaign, and Hogi Yogi never does under reach; neither campaign ever produces both outcomes. Each toggle yields three of the six possible regions and never the other three, which is why the legend changes when you switch — it lists what is on the map rather than what could be.
 
@@ -364,9 +364,9 @@ What changes the outcome is changing the game, and the honest list of ways to do
 
 **Change the move.** Most redistributive moves have an expanding cousin. Comparative advertising and category advertising cost about the same and land in completely different games. If you are about to spend on something that only moves customers, ask what the version that grows the market would cost.
 
-**Do not play.** If a move only pays when the rival sits still, and the rival can see the same arithmetic you can, the expected outcome is the one where both of you spent. Declining is a genuine choice and it is usually invisible, because the case for spending is loud and the case against is a calculation nobody presents.
+**Do not play, when declining is open to you.** If a move only pays when the rival sits still, and the rival can see the same arithmetic you can, the expected outcome is the one where both of you spent. A true dilemma does not offer this exit, because there the move pays whatever the rival does and sitting out alone leaves you worse off still. Where it is offered, declining is a genuine choice and it is usually invisible, because the case for spending is loud and the case against is a calculation nobody presents.
 
-**Change what the rival expects.** This is the one that genuinely works and it is the subject of the next chapter. Firms escape dilemmas by making commitments that alter what the other side believes will happen, which is a different move from playing the game well.
+**Change the payoffs.** This is the one that genuinely works and it is the subject of the next chapter. Changing only what the rival expects does nothing, because in a dilemma its best move is the same whatever it expects of you. Firms escape by making commitments that change what one of them will want to do, or that tie one firm's move to the other's, which is a different move from playing the game well.
 
 What does *not* work is hoping. A dilemma where both firms would be better off cooperating is not resolved by both firms understanding that. They understood it the whole time.
 
@@ -374,7 +374,7 @@ What does *not* work is hoping. A dilemma where both firms would be better off c
 **Before committing to a competitive move**
 
 - **Which does it do — expand the pool or move it?** Say it in one sentence about customers, not about your firm. If the sentence is "more people buy this kind of thing," it expands. If it is "more of them buy mine instead of theirs," it redistributes.
-- **What happens if the rival matches it?** Not whether they will. Compute the cell — which means handing over both demand systems, both cost structures, and what the move does to the parameters, and getting back four equilibria rather than one. If matched-and-both-spent leaves you worse than nobody-moved, you are looking at a dilemma however good the unilateral case looks.
+- **What happens if the rival matches it?** Not whether they will. Compute the cell — which means handing over both demand systems, both cost structures, and what the move does to the parameters, and getting back four equilibria rather than one. If matched-and-both-spent leaves both of you worse than nobody-moved, and each of you would still want to move whatever the other did, you are looking at a dilemma however good the unilateral case looks.
 - **Is it cheap?** Cheap redistributive moves are the dangerous ones, because cheapness is what makes them individually rational for both firms and therefore certain to be matched.
 - **Could the same money buy an expanding move instead?** Compare them as alternatives rather than comparing the move to doing nothing.
 :::
@@ -405,4 +405,4 @@ Then spend two minutes on the alternative. What could the same money buy that wo
 **The move:** Ask whether a competitive move grows the market or splits it differently. Moves that only split it get matched, cancel, and leave the money spent, and the cheaper they are the more certainly that happens.
 :::
 
-Both this chapter and the last treated the two firms as deciding at the same moment, in ignorance of each other. That is sometimes true and often not. Firms watch each other, move in sequence, and take actions specifically so that the other side has to respond to something already done and impossible to undo. That changes what is possible, including the escape from a dilemma that this chapter said required changing what the rival expects.
+Both this chapter and the last treated the two firms as deciding at the same moment, in ignorance of each other. That is sometimes true and often not. Firms watch each other, move in sequence, and take actions specifically so that the other side has to respond to something already done and impossible to undo. That changes what is possible, including the escape from a dilemma that this chapter said required changing the payoffs.

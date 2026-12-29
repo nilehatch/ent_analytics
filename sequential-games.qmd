@@ -14,7 +14,7 @@ source("R/theme-itwd.R")
 source("R/gt-itwd.R")
 ```
 
-The last chapter ended with an escape route and no directions. When two firms are stuck in a game that pays neither of them, the way out is to change what the other one expects. This chapter is how, and there is a test that tells you whether you have managed it.
+The last chapter ended with an escape route and no directions. When two firms are stuck in a game that pays neither of them, the way out is to change the game itself, so that somebody's best answer changes with it. This chapter is how, and there is a test that tells you whether you have managed it.
 
 The test earns its place because the difference is genuinely hard to see from the inside. Two firms can make the same investment, at the same price, for the same reason, and for one of them it changes the competition while for the other it is a bill. What separates them is not the size of the cheque.
 
@@ -22,9 +22,9 @@ The test earns its place because the difference is genuinely hard to see from th
 
 Start with the version firms reach for first, because it is free.
 
-Hogi Yogi, tired of losing, announces that it will match any price Smart Cookie sets and undercut it by a nickel. Smart Cookie should check whether that means anything.
+Hogi Yogi, tired of losing, announces that it will cut its price to eighty cents and hold it there. If that were true it would hurt: Smart Cookie's best reply would earn it \$0.53 per person per month instead of \$1.33. Smart Cookie should check whether it means anything.
 
-Hogi Yogi's cost is fifty cents a sandwich. Against Smart Cookie's price of \$1.53, the announced policy would commit Hogi Yogi to \$1.48. But Hogi Yogi's own best response to \$1.53 is \$1.02, and \$1.02 earns it more than \$1.48 would. On the day, Hogi Yogi would quietly not do it.
+Hogi Yogi's cost is fifty cents a sandwich, so eighty cents still makes money on every one, which is what makes the threat sound plausible. But Hogi Yogi's own best response to Smart Cookie's \$1.53 is \$1.02, which earns it \$0.96 against \$0.79 at eighty cents. On the day, Hogi Yogi would quietly not do it.
 
 That is a **non-credible threat**, and spotting one is arithmetic rather than judgment. Work out what the threatening firm earns by following through, and what it earns by forgetting the whole thing. If the second number is larger, nothing was said.
 
@@ -91,7 +91,7 @@ tibble::tibble(
 
 Read it as a chain rather than a table. Cheaper to make means cheaper to sell, so Hogi Yogi's *price* falls from \$1.02 to \$0.94. Smart Cookie has to follow it down, from \$1.53 to \$1.43. And Smart Cookie's *profit* falls from \$1.33 to \$0.99 — not because anything happened to Smart Cookie's costs, which never moved, but because its rival became cheaper and it had to answer.
 
-That is the first move in this whole part that takes something from the other firm, and the reason is a number from [the differentiation chapter](differentiated-competition.qmd). Smart Cookie's demand responds to Hogi Yogi's price with a coefficient of 5.57, the largest in the system. Smart Cookie is enormously exposed to what Hogi Yogi charges. Neither kind of advertising reached that exposure; a cost cut goes straight at it.
+That is the first move in this whole part that takes something from the other firm by way of its own price, and the reason is a number from [the differentiation chapter](differentiated-competition.qmd). Smart Cookie's demand responds to Hogi Yogi's price with a coefficient of 5.57, the largest in the system. Smart Cookie is enormously exposed to what Hogi Yogi charges. Neither kind of advertising turned that exposure against it; a cost cut goes straight at it.
 
 Now let Smart Cookie move, and run the test. The equipment is available to it too, so the question is what Smart Cookie does in each case, and the answer turns out to depend on what the equipment costs.
 
@@ -105,19 +105,20 @@ sc_best <- function(K, hy_invests) {
   if (eqc(0.60, hyc)[3] - K > eqc(0.75, hyc)[3]) "installs" else "does not"
 }
 tibble::tibble(
-  `If the equipment costs` = c(dollar(0.12,.01), dollar(0.22,.01)),
+  `Cost to Hogi Yogi`   = c(dollar(0.12,.01), dollar(0.27,.01)),
+  `Cost to Smart Cookie` = c(dollar(0.12,.01), dollar(0.22,.01)),
   `Smart Cookie, if Hogi Yogi sits still`   = c(sc_best(0.12,FALSE), sc_best(0.22,FALSE)),
   `Smart Cookie, if Hogi Yogi installs it`  = c(sc_best(0.12,TRUE),  sc_best(0.22,TRUE)),
   `So the move is`                          = c("a purchase", "a commitment")
 ) |>
   gt() |>
   gt_itwd(padding = 9) |>
-  cols_align("left", columns = `If the equipment costs`)
+  cols_align("left", columns = `Cost to Hogi Yogi`)
 ```
 
-At twelve cents the equipment is cheap enough that Smart Cookie installs it either way. Hogi Yogi installing it changes nothing about what Smart Cookie does. Both firms end up cheaper, nobody is deterred, and Hogi Yogi has bought a cost reduction — a perfectly good thing to buy, which did not change the game.
+At twelve cents each the equipment is cheap enough that Smart Cookie installs it either way. Hogi Yogi installing it changes nothing about what Smart Cookie does. Both firms end up cheaper, nobody is deterred, and Hogi Yogi has bought a cost reduction — a perfectly good thing to buy, which did not change the game.
 
-At twenty-two cents the answers split. If Hogi Yogi sits still, Smart Cookie buys the equipment. If Hogi Yogi installs it first, Smart Cookie no longer wants to, because matching a rival who is already cheap is worth less than matching one who is not. Hogi Yogi's move has stopped Smart Cookie doing something it would otherwise have done.
+Now suppose it costs Smart Cookie twenty-two cents and Hogi Yogi twenty-seven. The answers split. If Hogi Yogi sits still, Smart Cookie buys the equipment. If Hogi Yogi installs it first, Smart Cookie no longer wants to, because matching a rival who is already cheap is worth less than matching one who is not. Hogi Yogi's move has stopped Smart Cookie doing something it would otherwise have done.
 
 That is where order finally does some work, and it is easiest to see as a sequence.
 
@@ -125,14 +126,14 @@ That is where order finally does some work, and it is easiest to see as a sequen
 #| label: fig-deterrence-tree
 #| echo: false
 #| warning: false
-#| fig-cap: "The twenty-two cent case read as a sequence. Smart Cookie's chosen branch is solid and the one it rejects is faded, so the deterrence is visible: Hogi Yogi installing the equipment is what stops Smart Cookie from installing it too. Payoffs are net of the equipment for whichever firm bought it."
+#| fig-cap: "The second case read as a sequence. Smart Cookie's chosen branch is solid and the one it rejects is faded, so the deterrence is visible: Hogi Yogi installing the equipment is what stops Smart Cookie from installing it too. Payoffs are net of the equipment for whichever firm bought it."
 #| fig-align: center
 #| fig-width: 8.6
 #| fig-height: 3.6
 
-K <- 0.22
+K_sc <- 0.22; K_hy <- 0.27
 pay <- function(s, h) { v <- eqc(0.75 - 0.15*s, 0.50 - 0.15*h)
-                        c(v[3] - K*s, v[4] - K*h) }
+                        c(v[3] - K_sc*s, v[4] - K_hy*h) }
 lv     <- list(c(1,1), c(0,1), c(1,0), c(0,0))
 ys     <- c(1.5, 0.5, -0.5, -1.5)
 chosen <- c(FALSE, TRUE, TRUE, FALSE)
@@ -202,15 +203,17 @@ ggplot() +
 
 Read it backwards, which is the only way a tree can be read. In the upper branch, where Hogi Yogi has installed the equipment, Smart Cookie compares \$0.97 against \$0.99 and does not install. In the lower branch, where Hogi Yogi has not, Smart Cookie compares \$1.34 against \$1.33 and does install. Two different answers, which is the test passing.
 
-Knowing that, Hogi Yogi compares the two outcomes it can actually reach: \$1.00 by installing, \$0.94 by sitting still. It installs. And Smart Cookie, which would have been a low-cost firm in the other branch, stays at seventy-five cents a sandwich.
+Knowing that, Hogi Yogi compares the two outcomes it can actually reach: \$0.95 by installing, \$0.94 by sitting still. It installs, by a cent.
+
+Notice what that cent rests on. The equipment does not pay for itself. It costs Hogi Yogi twenty-seven cents and brings in about twenty-six, whatever Smart Cookie does. If the two firms had to choose at the same moment, Hogi Yogi would leave it alone and Smart Cookie would buy it. Hogi Yogi installs only because Smart Cookie will see it first and stop. And Smart Cookie, which would have been a low-cost firm in the other branch, stays at seventy-five cents a sandwich.
 
 ## What It Actually Bought
 
 Be precise about the gain, because it is not simply money.
 
-At twelve cents both firms invest and Hogi Yogi finishes at \$1.08, which is more than the \$1.00 it earns at twenty-two. On this period's profit alone, Hogi Yogi should prefer the cheaper equipment.
+At twelve cents both firms invest and Hogi Yogi finishes at \$1.08, which is more than the \$0.95 it earns when the equipment is expensive. On this period's profit alone, Hogi Yogi should prefer the cheaper equipment.
 
-What the cheaper equipment does not buy is a position. Both firms end at low cost, neither holds anything the other lacks, and the structural asymmetry that [the chapter on advantage](competitive-advantage.qmd) called the whole of competitive advantage has been competed away in a single round. At twenty-two cents Hogi Yogi is the only low-cost firm in the market and remains so while the equipment stays expensive.
+What the cheaper equipment does not buy is a position. Both firms end at low cost, neither holds anything the other lacks, and the structural asymmetry that [the chapter on advantage](competitive-advantage.qmd) called the whole of competitive advantage is exactly what it was. Both costs fell by fifteen cents, so Hogi Yogi's lead is still twenty-five. In the second case Hogi Yogi is the only firm that got cheaper. Its lead widens to forty cents and stays there while the equipment stays expensive.
 
 That is the trade a commitment offers and it is not the one people expect. It rarely maximizes this period's profit. It buys a structure that persists, by taking an option away from somebody else.
 
@@ -272,7 +275,7 @@ The property that makes a commitment work is the one that makes it dangerous, so
 
 **It stops responding to news.** A commitment is priced on today's estimate and binding under tomorrow's. The equipment does not care that enrolment fell. That is the sunk cost trap arriving from the front rather than the rear: not throwing good money after bad, but having removed your own ability to stop.
 
-**It invites the response it was meant to forestall.** A commitment only works if the rival sees it, and a rival who sees it has time to prepare. The same equipment deters Smart Cookie at twenty-two cents and provokes it at twelve, and the difference is a price Hogi Yogi does not set.
+**It invites the response it was meant to forestall.** A commitment only works if the rival sees it, and a rival who sees it has time to prepare. The same equipment deters Smart Cookie at twenty-two cents and does nothing to stop it at twelve, and the difference is a price Hogi Yogi does not set.
 
 **It spends flexibility, which is worth most when you know least.** **Flexibility** here is what [the cost chapter](cost.qmd) meant in arguing that *when* you commit matters more than *how much*: the ability to wait, learn, and decide later on better information. A commitment converts that option into an obligation. Where demand is well understood the option was cheap and the trade is fine. Where demand is barely understood, you have paid for predictability with your ability to be wrong safely, which is the one thing a pre-revenue venture cannot spare.
 

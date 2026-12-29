@@ -165,7 +165,7 @@ So the same two firms, the same customers, the same campaign effectiveness, prod
 
 Real decisions are rarely binary. Advertising comes in amounts, not in a switch, and the campaign that adds one unit per person is one point on a curve that probably bends.
 
-A two-by-two is a deliberate simplification that buys clarity about the *structure*: who has a dominant strategy, whether the outcome is a trap, which firm the spillover favors. Use it for that. When the question is *how much* rather than *whether*, the same machinery still works, but you are optimizing over a continuous choice rather than reading a cell, and the answer stops being a game in the textbook sense.
+A two-by-two is a deliberate simplification that buys clarity about the *structure*: who has a dominant strategy, whether the outcome is a trap, which firm the spillover favors. Use it for that. When the question is *how much* rather than *whether*, the same machinery still works, but you are optimizing over a continuous choice rather than reading a cell. It is still a game. It just no longer fits in a matrix.
 :::
 
 ## The Same Logic at Ten Billion Dollars
@@ -191,7 +191,7 @@ tibble::tibble(
 
 Solve it the same way. Boeing earns \$40B rather than \$30B if Airbus stays out, and \$20B rather than losing \$20B if Airbus goes ahead. Not innovating is dominant for Boeing. Knowing that, Airbus compares \$30B with \$40B and develops the aircraft.
 
-The structure is identical to the ice cream sandwiches. What differs is that the payoffs took months of demand analysis and cost forecasting to produce, and that the mistaken cell, the one where both firms innovate, would have cost thirty billion dollars.
+The method is identical to the ice cream sandwiches. The structure is not: there both firms had a dominant strategy, and here only Boeing does. What also differs is that the payoffs took months of demand analysis and cost forecasting to produce, and that the mistaken cell, the one where both firms innovate, would have cost thirty billion dollars.
 
 That is the argument for building games carefully. It is also, as it happens, where the research this part closes on began.
 
