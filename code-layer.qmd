@@ -168,7 +168,7 @@ def parse_money(x):
 
 ```r
 parse_money <- function(x) {
-  s <- tolower(trimws(as.character(x)))
+  s <- gsub(",", "", tolower(trimws(as.character(x))))   # "1,200" is one number, not two
   out <- rep(NA_real_, length(s))
   out[s %in% c("free", "nothing", "zero", "none")] <- 0
   nums <- regmatches(s, gregexpr("[0-9]+(\\.[0-9]+)?", s))
@@ -610,7 +610,7 @@ required_buyers <- function(p, c, f, units_per_buyer) required_sales(p, c, f) / 
 ```
 
 Under yes/no these two are the same number. Under how-many they are not, and reporting sales as
-people overstates your position by exactly the units-per-buyer factor.
+people overstates the number of buyers you need by exactly the units-per-buyer factor.
 
 **Then stop and divide by hand.** Required buyers over `N`, said aloud as a fraction. This is the
 one calculation worth leaving undone in code: the number only lands when the person facing the
@@ -630,7 +630,7 @@ runs before the commitment, so the number is prospective. It is the size of the 
 of spending, and it is defined by irreversibility rather than by recurrence.
 
 **Both must be in the same period as your demand curve.** This is the error that silently destroys
-a profit estimate: quantity per month against a commitment per year understates the required scale
+a profit estimate: quantity per month against a commitment per year overstates the required scale
 by twelve. Check it before you go further, every time.
 
 ```r

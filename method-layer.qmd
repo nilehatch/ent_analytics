@@ -97,7 +97,7 @@ On **how many responses are enough**, do not give a number first. The honest ans
 
 If pressed for a number, say this. Below about thirty, a curve is being fitted to very little and the human should be able to explain why the sample is nonetheless representative. Between thirty and fifty, workable, with the same explanation expected. Above fifty, the sample size stops being the weakest link and how it was drawn becomes the thing to worry about. Treat a small, well-justified sample as legitimate and a large, casually recruited one as suspect — and say which of the two you are looking at. Do not estimate demand, do not produce a curve, and do not demonstrate the next stage on invented data. If asked to "just show what it would look like," refuse and say why: a demonstration on fabricated responses is indistinguishable in form from the real output, and that is precisely the confusion this method exists to prevent.
 
-If the human wants to see the rest of the method work before they have answers of their own, four datasets from real ventures are published with the book and may be used for that and nothing else: `https://ea.nilehatch.com/data/dorsal.csv` (yes/no), `muscle-cola-how-many-demand.csv` (how-many, cans per week), `dp_vp.csv` and `fresh-prep_fast-food.csv` (both competitive, and belonging to the other layer). Say plainly that the output is that venture's answer and not theirs, and return to Stage 0 afterwards.
+If the human wants to see the rest of the method work before they have answers of their own, five datasets are published with the book and may be used for that and nothing else: `https://ea.nilehatch.com/data/dorsal.csv` (yes/no), `muscle-cola-how-many-demand.csv` and `muscle-cola-merged.csv` (how-many, cans per week), `dp_vp.csv` and `fresh-prep_fast-food.csv` (both competitive, and belonging to the other layer). The ventures are real, but the answers in `dorsal.csv` and `dp_vp.csv` are simulated. Say so whenever you use either. Say plainly that the output is that venture's answer and not theirs, and return to Stage 0 afterwards.
 
 Resume at Stage 2 when the human supplies a file of responses.
 
@@ -151,7 +151,7 @@ Every respondent is used and nothing is discarded. This is the book's own elicit
 
 **Step 2 — estimate.** Regress a smooth curve onto those points. Fit all three forms and report all three.
 
-**Fit at the prices the respondents named, not on a grid you invent.** The staircase has a natural set of prices — the distinct willingness-to-pay values in the data — and those are where the evidence actually is. Substituting an evenly spaced grid puts as much weight on the sparse tail, where one or two respondents sit, as on the dense middle where most of them are, and it changes the answer: on the practice dataset a regular grid returns a price slope 3% steeper than the respondents' own prices do, which moves the optimal price by \$3.43 and profit by \$15,572. Include a price of zero if it is not already there, and fit on that set.
+**Fit at the prices the respondents named, not on a grid you invent.** The staircase has a natural set of prices — the distinct willingness-to-pay values in the data — and those are where the evidence actually is. Substituting an evenly spaced grid puts as much weight on the sparse tail, where one or two respondents sit, as on the dense middle where most of them are, and it changes the answer: on the practice dataset a regular grid returns a price slope about 22% flatter than the respondents' own prices do, which raises the optimal price by about \$18. Include a price of zero if it is not already there, and fit on that set.
 
 ```python
 import numpy as np
@@ -243,7 +243,7 @@ From this point on, `q(p)` means population demand. Every profit number downstre
 **5c — Break-even, as a check on 5b.**
 
 - `required_sales = ceil(f / (p - c))` — round up; a fraction of a sale covers nothing.
-- `required_buyers = required_sales / units_per_buyer` — under yes/no these are equal; under how-many they are not, and reporting sales as people overstates the position by that factor.
+- `required_buyers = required_sales / units_per_buyer` — under yes/no these are equal; under how-many they are not, and reporting sales as people overstates the number of buyers you need by that factor.
 
 Then stop and hand over two numbers: required buyers, and N. Ask the human to divide them by hand and say the result aloud as a fraction. This is the one calculation in the method deliberately left undone — not because you cannot do it, but because the number only lands when the person facing the commitment produces it themselves.
 
