@@ -168,7 +168,7 @@ Report all six parameters with signs checked: both `b` positive, both `d` positi
 It is unresolved, and the data cannot resolve it: respondents were never asked about prices above their own maximum. Interpolating with the cap above produces a smaller substitution term than identifying each respondent's demand line linearly and summing — on the practice data, 0.02 against 0.23. The difference is entirely the cap: linear identification keeps moving customers toward you as the rival's price rises past the point where those customers had already abandoned the rival. The interpolated figure is the conservative one and is what the app reports. If your own market knowledge says substitution keeps biting at high rival prices, the true value is nearer the larger number, and the equilibrium should be computed at both.
 :::
 
-Then rescale to the population exactly as the single-firm layer does: with `n` usable respondents and reachable population `N`, multiply `a` by `N/n` and leave `b` and `d` alone. Only the intercept scales; the sensitivities are per-person rates. Report the multiplier and state that it assumes the sample behaves like the population.
+Then rescale to the population exactly as the single-firm layer does: with `n` usable respondents and reachable population `N`, multiply the whole fitted quantity by `N/n`. For the linear form that means `a`, `b`, and `d` together, because all three were fitted to quantities summed over the sample. Quantities and contribution scale; the equilibrium prices do not move. If they move, only part of the equation was scaled. Report the multiplier and state that it assumes the sample behaves like the population.
 
 **Gate — before accepting a demand system.** Present the six parameters in words, not symbols: how many buy at zero, how fast each firm loses customers to its own price, and how many move in each direction. Ask whether the two switching numbers match what the human observes. They will usually be surprised by their asymmetry, and that surprise is the point.
 
@@ -283,7 +283,7 @@ best response       p_A*(p_B) = (a_A + b_A*c_A + d_A*p_B) / (2*b_A)
 closed form         X_i = (a_i + b_i*c_i)/(2*b_i) ;  Y_i = d_i/(2*b_i)
                     p_A = (X_A + Y_A*X_B) / (1 - Y_A*Y_B)
 stability           Y_A * Y_B < 1          ; at or above, no equilibrium
-population rescale  a *= N/n               ; b and d are per-person, unchanged
+population rescale  q *= N/n               ; a, b and d together, so equilibrium prices do not move
 profit              (p_i - c_i)*q_i - f_i
 payoff of a cell    profit at the equilibrium under that combination of moves
 ```

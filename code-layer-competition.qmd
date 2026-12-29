@@ -267,9 +267,10 @@ If your market knowledge says substitution keeps biting at high rival prices, th
 nearer the larger number — so compute the equilibrium at both and report the pair.
 :::
 
-**Rescale to the population by multiplying `a` alone.** With `n` respondents and reachable
-population `N`, the intercept scales by `N/n` and the sensitivities do not: `b` and `d` are
-per-person rates. On this data, `N` of 4,000 against 53 respondents gives `k = 75.5`.
+**Rescale to the population by multiplying the whole fitted quantity.** With `n` respondents and
+reachable population `N`, `a`, `b`, and `d` all scale by `N/n`, because all three were fitted to
+quantities summed over the sample. Equilibrium prices do not move; quantities and contribution
+do. On this data, `N` of 4,000 against 53 respondents gives `k = 75.5`.
 
 ---
 
