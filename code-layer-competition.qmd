@@ -355,8 +355,8 @@ On the practice data, with `c_A` = \$4.50, `c_B` = \$3.00, `N` = 4,000 and a pri
 | linear | \$9.55 | \$10.59 | 8,868 | 6,554 | \$44,782 | \$49,771 |
 | sigmoid | \$8.96 | \$7.96 | 6,973 | 5,957 | \$31,071 | \$29,525 |
 
-Both converge in three iterations. **And they disagree by \$2.63 on the rival's price and by about
-\$15,000 of contribution each.** The shape you chose at the fitting stage is worth more here than
+Both converge in three iterations. **And they disagree by \$2.63 on the rival's price, and by about
+\$14,000 of contribution for A and \$20,000 for B.** The shape you chose at the fitting stage is worth more here than
 anywhere else in the method, because it propagates through *both* firms' optimisations before you
 see it.
 
@@ -369,16 +369,19 @@ stability:  Y_A · Y_B < 1
 ```
 
 **Below 1 there is an equilibrium; at or above it there is none** — each firm's best answer to the
-other keeps rising and the arithmetic never settles. That is a price war as a mathematical fact,
-and it should be reported as one rather than as a number. On this data `Y_A · Y_B` is 0.0027, which
+other keeps rising and the arithmetic never settles. Real prices do not do that. It means the
+switching terms are too large for the own-price terms, so go back to the data rather than report a
+number. On this data `Y_A · Y_B` is 0.0027, which
 is nowhere near the boundary: these two firms barely respond to each other's prices.
 
-**The test is meaningful only for linear demand.** Under the other forms, run the solver and treat
-non-convergence as the equivalent signal.
+**The test is meaningful only for linear demand.** Under the other forms, run the solver and
+watch for a price that follows the edge of the range as you widen it.
 
-**Two failures that look identical and mean opposite things.** If the solver does not converge, no
-equilibrium exists. If it converges but lands outside any price you would charge, one exists and
-the model has been pushed past the range it describes. Report the price and say so.
+**Two failures that look identical and mean opposite things.** If a price sits on `lo` or
+`hi` and moves with that edge when you widen the range, no equilibrium exists, even though the code
+returns `converged = TRUE`. If the solver settles inside the range but outside any price you would
+charge, one exists and the model has been pushed past the range it describes. Report the price and
+say so.
 
 ---
 
@@ -406,7 +409,9 @@ def game(move_A, move_B, base, cA, cB, lo, hi, cost_A, cost_B):
 
 **Step 1 is the only one requiring judgment, and it is yours:** say what the move does to the
 parameters. Reach raises `a`. A comparative campaign transfers between the two `a` terms. A cost
-cut lowers `c`. Better differentiation lowers `b`, or lowers the rival's `d`.
+cut lowers `c`. Better differentiation lowers your `b`. If it also keeps customers from going to
+the rival, it lowers the rival's `d`, which by itself pulls both firms' prices down, so never model
+it as the rival's `d` alone.
 
 **Never fill a cell with a ranking or a guess.** If the parameter change cannot be stated, the game
 cannot be built, and saying so is the correct output.

@@ -152,13 +152,13 @@ def q_yes_no(respondents, p_own, p_riv):
 
 **Be clear about what this rule does and does not do.** It *imposes* a substitution structure rather than measuring one. The respondent is assumed to take whichever product leaves them the larger positive surplus, and `d` then follows from the joint distribution of the two valuations together with that assumption — no answer anyone gave about the rival's price enters the calculation at all. **The four would-you-buy answers collected at C1 are the measurement, and their role here is to test this rule rather than to feed it.** A respondent whose condition 1 answer contradicts their own two stated maxima has told you the surplus assumption does not describe them. Report the share who do, and present a `d` obtained this way as a modelled quantity rather than an observed one.
 
-**Build the surface at the prices respondents named**, not on a grid you invent: the distinct willingness-to-pay values for each product, which is where the evidence is. An evenly spaced grid weights the sparse tail as heavily as the dense middle and moves the answer — on the shipped yes/no data a \$25 grid returns an equilibrium price 1.2% low and profit 6% low against the respondents' own prices.
+**Build the surface at the prices respondents named**, not on a grid you invent: the distinct willingness-to-pay values for each product, which is where the evidence is. An evenly spaced grid weights the sparse tail as heavily as the dense middle and moves the answer — on the shipped yes/no data a \$25 grid moves one firm's equilibrium price up about 3% and the other's down about 2%.
 
 **Then fit the summed surface**, using the same three functional forms and the same scoring rule as the single-firm layer: linear, exponential by regression on log quantity, sigmoid, all scored on the original quantity scale. Pooling is correct at this step, because the surface was built at prices you chose.
 
 For the competitive case the sigmoid is `Q = Qmax / (1 + exp(-(a + b·p_own + c·p_rival)))`, fitted by Levenberg–Marquardt with `c` constrained non-negative — a rival's price rise cannot reduce your quantity.
 
-**Report all three and let the human choose, at the gate below.** Fit statistics do not decide it, and here they rarely disqualify anything outright: on the shipped competitive datasets the linear form scores between 0.71 and 0.96 and the sigmoid reaches 0.985 and 0.988. The sigmoid fits materially better on both, and the gap matters more than it would under a single firm, because the own-price slope propagates through *both* firms' optimisations before anyone sees a price. Report the spread in equilibrium prices across the three forms alongside the fit statistics — on the practice data the linear and sigmoid fits put the rival's equilibrium price \$2.63 apart. If any form returns a negative R², that is a disqualification rather than a ranking, but do not expect it: scored on the original quantity scale, a linear fit with an intercept cannot fall below zero on the data it was fitted to.
+**Report all three and let the human choose, at the gate below.** Fit statistics do not decide it, and here they rarely disqualify anything outright: on the shipped competitive datasets the linear form scores between 0.73 and 0.96 and the sigmoid between 0.95 and 0.99. The sigmoid fits materially better on both, and the gap matters more than it would under a single firm, because the own-price slope propagates through *both* firms' optimisations before anyone sees a price. Report the spread in equilibrium prices across the three forms alongside the fit statistics — on the practice data the linear and sigmoid fits put the rival's equilibrium price \$2.63 apart. If any form returns a negative R², that is a disqualification rather than a ranking, but do not expect it: scored on the original quantity scale, a linear fit with an intercept cannot fall below zero on the data it was fitted to.
 
 Report all six parameters with signs checked: both `b` positive, both `d` positive or near zero. A negative `d` says customers leave you when the rival gets more expensive, which is almost always a data problem rather than a discovery — report it as one.
 
@@ -184,7 +184,7 @@ Then the rival's unit cost, which you do not know. Do not invent it. Establish a
 
 Each firm's best response rises with the other's price. Where the two best responses cross, neither firm can improve alone, and that crossing is the equilibrium.
 
-**Solve it numerically, by iterating best responses.** This works for whichever demand form was chosen at C3, which matters because the closed form below exists only for the linear one — and linear is routinely the worst fit of the three.
+**Solve it numerically, by iterating best responses.** This works for whichever demand form was chosen at C3, which matters because the closed form below exists only for the linear one — and linear is often not the best fit of the three.
 
 ```python
 def best_response(p_rival, demand, c, lo, hi, steps=4000):
@@ -212,7 +212,7 @@ def equilibrium(demand_A, demand_B, cA, cB, lo, hi, fA=0.0, fB=0.0, tol=1e-6):
             "profit_B": (pB - cB) * qB - fB}
 ```
 
-Set `lo` and `hi` to the prices the human might actually charge. If the iteration does not converge, say so and do not report the lastvalue as an equilibrium — non-convergence is the price war arriving numerically, and it is a finding.
+Set `lo` and `hi` to the prices the human might actually charge. If the iteration does not converge, say so and do not report the last value as an equilibrium. **If either price lands on `lo` or `hi`, that is not an equilibrium either, even though the code reports one.** The solver ran out of room. Widen the range and run it again.
 
 **The closed form, for linear demand only.** When and only when the linear form was chosen, the equilibrium has an algebraic solution worth knowing because it makes the structure visible:
 
@@ -222,9 +222,9 @@ p_A = (X_A + Y_A*X_B) / (1 - Y_A*Y_B)
 stability            Y_A * Y_B < 1
 ```
 
-`stability` must be below 1. At or above it there is no equilibrium: each firm's best answer to the other keeps rising and the arithmetic does not settle. That is the price war as a mathematical fact — say it plainly rather than returning a number. **This test is meaningful only for linear demand.** Under the exponential or sigmoid forms, run the numerical solver and treat non-convergence as the equivalent signal.
+`stability` must be below 1. At or above it there is no equilibrium: each firm's best answer to the other keeps rising and the arithmetic does not settle. Real prices do not do that. It means the switching terms are too large for the own-price terms, so the estimates cannot be right — say it plainly rather than returning a number, and go back to the data. **This test is meaningful only for linear demand.** Under the exponential or sigmoid forms, run the numerical solver and watch for a price that follows the edge of the range as you widen it.
 
-Two failures to distinguish, because they look identical and mean opposite things. If the solver does not converge, no equilibrium exists. If it converges but lands far outside any price the human would charge, one exists and the model has been pushed somewhere it no longer describes a market — report the price and say so, rather than presenting it as a finding.
+Two failures to distinguish, because they look identical and mean opposite things. If a price sits on the edge of the range and moves with that edge when you widen it, no equilibrium exists. If the solver settles inside the range but lands far outside any price the human would charge, one exists and the model has been pushed somewhere it no longer describes a market — report the price and say so, rather than presenting it as a finding.
 
 **Gate — before accepting an equilibrium.** Present both prices, quantities and profits, the stability figure, and the rival cost range's effect. Ask whether the predicted rival price resembles what the rival actually charges today. A large gap means the system is mis-estimated, the rival is not optimising, or the rival is not the one named.
 
@@ -234,7 +234,7 @@ A competitive move is evaluated by recomputing the equilibrium it produces. The 
 
 Given a move each firm can take or not:
 
-1. Say what the move does to the parameters. This is the only step requiring judgment, and it is the human's. Reach raises `a`. A comparative campaign transfers between the two `a` terms. A cost cut lowers `c`. Better differentiation lowers `b` or the rival's `d`.
+1. Say what the move does to the parameters. This is the only step requiring judgment, and it is the human's. Reach raises `a`. A comparative campaign transfers between the two `a` terms. A cost cut lowers `c`. Better differentiation lowers your `b`. If it also keeps customers from going to the rival, it lowers the rival's `d`, which by itself pulls both firms' prices down, so never model it as the rival's `d` alone.
 2. Recompute the equilibrium in all four combinations.
 3. Subtract the move's cost from whoever took it.
 4. Report the four cells as profits, both firms in each.
@@ -276,7 +276,7 @@ demand              q_A = a_A - b_A*p_A + d_A*p_B
 equilibrium         iterate best responses numerically, for ANY demand form
                       p_A <- argmax_p (p - c_A) * q_A(p, p_B)
                       p_B <- argmax_p (p - c_B) * q_B(p, p_A)   until settled
-                    non-convergence = no equilibrium = the price war
+                    a price stuck at lo or hi is not an equilibrium: widen and rerun
 
 LINEAR ONLY, below this line:
 best response       p_A*(p_B) = (a_A + b_A*c_A + d_A*p_B) / (2*b_A)
