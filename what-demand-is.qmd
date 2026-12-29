@@ -157,9 +157,11 @@ viewof size  = Inputs.range([1500, 3200], {value: 2500, step: 50, label: "Market
 
 ```{ojs}
 //| echo: false
-b = 2
+// Market size multiplies the whole curve. Adding to the intercept instead would
+// raise the highest price anyone pays, which more people does not do.
 BASE = 2500
-Qof = (p, a) => Math.max(0, a - b * p)
+CHOKE = 1250
+Qof = (p, a) => Math.max(0, a * (1 - p / CHOKE))
 Qnow = Qof(price, size)
 gridP = d3.range(0, 1251, 5)
 curve = gridP.map(p => ({p, q: Qof(p, size)}))
@@ -196,9 +198,9 @@ Plot.plot({
 
 Move the **price** slider first. The dot travels up and down a curve that does not move. Sales fell because you raised your price, and nothing at all changed about your customers. Drop the price back and the volume returns, because it was waiting there the whole time.
 
-Now put price back where it was and move the **market size** slider instead. The dot moves again, and this time for a completely different reason: the whole curve has shifted, and the dashed line marks where it used to sit. Sales fell at a price you never touched. Something changed out in the world, and lowering your price will not restore what you lost. It will only make the loss cheaper.
+Now put price back where it was and move the **market size** slider instead. The dot moves again, and this time for a completely different reason: the whole curve has changed, and the dashed line marks where it used to sit. Sales fell at a price you never touched. Something changed out in the world, and lowering your price will not bring those customers back. It can buy back the volume, at a worse price than you used to get.
 
-The second case is the one that matters, because a simple model like this puts everything that is not price into a single number, the intercept. How many people there are, what a rival is charging, whether the season turned, whether anyone has heard of you: all of it lands in one place, and moving it moves the whole curve rather than your position on it.
+The second case is the one that matters, because so much can cause it. How many people there are, what a rival is charging, whether the season turned, whether anyone has heard of you: none of it is your price, and any of it moves the whole curve rather than your position on it.
 
 That distinction is worth the trouble because the two look identical on a sales report. Revenue is down, and that is the entire content of the report. Whether the fix is a price change or something else altogether depends on which of these happened, and the report cannot tell you.
 

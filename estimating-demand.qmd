@@ -103,7 +103,7 @@ It is worth pausing on why this works rather than accepting it as a trick. Each 
 #| label: fig-empirical-demand
 #| echo: false
 #| warning: false
-#| fig-cap: "The empirical demand curve. Each step down is one respondent's maximum price."
+#| fig-cap: "The empirical demand curve. Each step down is a price somebody named, and its height is how many people named it."
 #| fig-align: center
 
 library(ggplot2); library(scales)
@@ -135,7 +135,7 @@ ggplot(steps, aes(price, quantity)) +
   theme_itwd()
 ```
 
-Notice what this object is. It is not a model and it contains no assumption about anybody who was not asked. Every step down is one respondent leaving. With twelve people the staircase is coarse; with two hundred it looks very nearly like a smooth curve, because it is the same construction with smaller steps.
+Notice what this object is. It is not a model and it contains no assumption about anybody who was not asked. Every step down is a price at which somebody leaves, and the taller steps are several people leaving at once. With twelve people the staircase is coarse; with two hundred it looks very nearly like a smooth curve, because it is the same construction with smaller steps.
 
 You do not have to take that on faith. The slider below keeps adding respondents drawn to look like the twelve you already have, and the staircase refines as they arrive.
 
@@ -186,7 +186,7 @@ Plot.plot({
     // somebody actually named, sitting at the running count for that price.
     // The static figure above carries the same dots and they matter more than
     // the line, so they are drawn on top with a white ring to stay legible.
-    Plot.line(staircase, {x: "wtp", y: "quantity", curve: "step-before",
+    Plot.line(staircase, {x: "wtp", y: "quantity", curve: "step-after",
                           stroke: "#2563EB", strokeWidth: 2}),
     Plot.dot(staircase, {x: "wtp", y: "quantity", r: nresp > 80 ? 2.8 : 4,
                          fill: "#1F2937", stroke: "white", strokeWidth: 1.5}),
@@ -250,7 +250,7 @@ None of which requires knowing everyone's willingness to pay precisely. You are 
 
 ## Choosing a Shape
 
-The staircase is honest and it has a limit: it says nothing about prices nobody named. You cannot read \$13.50 off it, and you cannot extend it past the highest answer you got.
+The staircase is honest and it has a limit: it moves only in jumps. Read \$13.50 off it and you get three buyers, the same three you get at \$15, because nobody named a price in between. And you cannot extend it past the highest answer you got.
 
 Fitting a smooth curve to those points fixes that, at a price. Here is the second step, and where the assumptions arrive.
 
@@ -314,13 +314,13 @@ ggplot(df, aes(x = Price, y = Quantity)) +
   scale_y_continuous(labels = label_comma()) +
   theme_itwd()
 ```
-**Linear** demand says sensitivity is constant: every dollar of price costs you the same number of units, wherever you are on the curve. Simple, familiar, and it implies unlimited demand as price approaches zero and negative demand at high prices. Over a narrow range around observed prices that rarely matters. Outside one, it does.
+**Linear** demand says sensitivity is constant: every dollar of price costs you the same number of units, wherever you are on the curve. Simple, familiar, and it implies negative demand at high prices, while near zero it keeps adding buyers at the same rate with no sign of running out of people. Over a narrow range around observed prices that rarely matters. Outside one, it does.
 
 **Exponential** demand says quantity falls proportionally rather than by a fixed amount, so sensitivity accelerates as price climbs. It never goes negative, which is an improvement, and it implies demand keeps growing sharply as price falls toward zero, which usually overstates how much more people will consume of something they already have enough of.
 
 **Sigmoid** demand says almost nobody buys at high prices, almost everyone who might buy does at low ones, and nearly all the interesting behavior happens in a band between. That shape falls out of two things that are true of most markets: the population is finite, and cutting price stops helping once the people who want it already have it.
 
-Sigmoid tends to fit entrepreneurial situations well, and it is worth being clear about why, because *it fits the data better* is not the reason. It respects two constraints the others violate. There is a ceiling, because only so many customers exist. And there is a floor, because past some price people simply opt out rather than buying a smaller amount. Look back at the staircase and you can see both: it is flat at the top, flat at the bottom, and steep in the middle. The empirical curve already had the shape.
+Sigmoid tends to fit entrepreneurial situations well, and it is worth being clear about why, because *it fits the data better* is not the reason. It respects two constraints at once, and each of the others breaks one. There is a ceiling, because only so many customers exist. And there is a floor, because past some price people simply opt out rather than buying a smaller amount. Look back at the staircase and you can see both: it is flat at the top, flat at the bottom, and steep in the middle. The empirical curve already had the shape.
 
 That is the honest argument for a functional form. Not that a statistic preferred it, but that its implied behavior matches what you can see in your own data and what you know about how people buy.
 
@@ -338,7 +338,7 @@ I am fitting a demand curve to willingness-to-pay data from a survey, choosing b
 #| label: fig-model-fits-simulated
 #| echo: false
 #| warning: false
-#| fig-cap: "The same evidence, fitted three ways. Inside the observed range they agree; outside it they do not."
+#| fig-cap: "The same evidence, fitted three ways. They run closest through the middle of the observed prices and part company at both ends."
 #| fig-align: center
 
 #Simulated demand evidence (points) with three fitted model shapes (linear, exponential, sigmoid). The data are noisy and saturate at low prices—patterns that some models capture better than others."
@@ -484,7 +484,7 @@ ojs_define(
 )
 ```
 
-Each fit looks reasonable across the prices you actually observed. They diverge sharply outside that range, which is exactly where pricing decisions tend to live, and it is why the companion app fits all three rather than picking one for you.
+Each fit looks reasonable through the middle of the prices you actually observed. They separate toward the ends of that range and diverge sharply outside it, which is exactly where pricing decisions tend to live, and it is why the companion app fits all three rather than picking one for you.
 
 Widen the window and watch it happen. The three fits below are the same ones above, computed once from the same evidence; the only thing the slider changes is how far past that evidence you look.
 
@@ -548,7 +548,7 @@ Watch the linear fit first, because it does not wait for the edge of your eviden
 
 The other two fail more politely. Exponential never goes negative, and it keeps promising buyers at prices nobody would pay, tailing off toward zero without ever getting there. Sigmoid settles toward zero and stays.
 
-All three described the same evidence about equally well. They disagree completely about the world outside it, and about part of the world inside it, which is why choosing on fit alone is a way of not choosing at all.
+All three described the middle of the evidence about equally well. They disagree completely about the world outside it, and about part of the world inside it, which is why choosing on fit alone is a way of not choosing at all.
 
 
 The point of fitting several is not to hold a contest and crown the highest score. It is to see how much your conclusion depends on the assumption you made. *When the three models tell the same story, your decision is robust. When they diverge, the divergence is the finding*, and it tells you which additional evidence would actually be worth gathering.

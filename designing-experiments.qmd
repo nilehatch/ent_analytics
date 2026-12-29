@@ -72,7 +72,7 @@ There are two shapes a money question can take, and confusing them is the most c
 
 > *Would you pay \$40 for this?*
 
-A yes here tells you that this person's boundary sits somewhere above forty dollars. It does not tell you where. Ask a hundred people the same thing and you have a hundred inequalities all pointing the same direction, from which a curve can be recovered only by varying the price across respondents and assuming a shape for the distribution. That is a real method, and it needs a much larger sample than you are likely to have.
+A yes here tells you that this person's boundary sits somewhere above forty dollars. It does not tell you where. Ask a hundred people the same thing and you have a hundred inequalities, some pointing up from forty and the rest pointing down, from which a curve can be recovered only by varying the price across respondents and assuming a shape for the distribution. That is a real method, and it needs a much larger sample than you are likely to have.
 
 > *What is the most you would pay per unit, per period?*
 
@@ -124,7 +124,7 @@ It is not redundant, and the collected survey data says so. Respondents routinel
 
 **The period caps consumption before value runs out.** Somebody who would happily buy five lunches a week is not revealing that the sixth is worth less to them; they are revealing that there are only five working days. When the binding constraint is the calendar rather than diminishing value, quantity sits flat right up to the price ceiling and then stops.
 
-**Units are often inputs to a goal rather than ends in themselves.** Someone trying to reach a hundred grams of protein a day does not value a twenty-gram serving at a fifth of the goal. They need five, and the fifth is worth as much as the first, because four servings do not get them there. Where usage runs in fixed proportions like this, marginal value does not decline smoothly across the units at all.
+**Units are often inputs to a goal rather than ends in themselves.** Someone trying to reach a hundred grams of protein a day does not value a twenty-gram serving at a fifth of the goal. They need five, and four do not get them there, so the value arrives with the fifth rather than shrinking on the way to it. Where usage runs in fixed proportions like this, marginal value does not decline smoothly across the units at all.
 
 So $\mathsf{P_{max}}$ is a ceiling on the price *per unit*, not the value of one particular unit. At or below it they buy however many the period and the goal call for. Above it they buy none.
 

@@ -73,7 +73,7 @@ The machinery is sound. Money later is worth less than money now, the discount r
 
 Applied to a business without one, every input is invented. Price is invented. Cost is invented. Growth is invented. And quantity, the number every other line depends on, is assumed rather than estimated, usually as a percentage climbing tidily across a row of years.
 
-Try something on any pro forma you have been handed. Change the growth rate in the final year by a single percentage point, and watch what happens to the answer. It will usually move further than you expect, because in a model of this shape most of the value sits in years nobody can see, and those years are assumption compounded. Discounting does not repair that. It applies careful arithmetic to a guess and hands back a guess with decimal places.
+Try something on any pro forma you have been handed. Change the growth rate it assumes for every year after the last column by a single percentage point, and watch what happens to the answer. It will usually move further than you expect, because in a model of this shape most of the value sits in years nobody can see, and those years are assumption compounded. Discounting does not repair that. It applies careful arithmetic to a guess and hands back a guess with decimal places.
 
 ::: {.for-curious}
 <details>
