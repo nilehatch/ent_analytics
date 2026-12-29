@@ -3,7 +3,7 @@
 Published with the book. Fetch them directly, or hand a URL to an assistant:
 
 - <https://ea.nilehatch.com/data/dorsal.csv>
-- <https://ea.nilehatch.com/data/muscle_cola_wqq.csv>
+- <https://ea.nilehatch.com/data/muscle-cola-how-many-demand.csv>
 - <https://ea.nilehatch.com/data/dp_vp.csv>
 - <https://ea.nilehatch.com/data/fresh-prep_fast-food.csv>
 
@@ -23,7 +23,7 @@ difference.
 
 | file | responses |
 |---|---|
-| `muscle_cola_wqq.csv` | **collected.** Real respondents, real answers |
+| `muscle-cola-how-many-demand.csv` | **collected.** Real respondents, real answers |
 | `fresh-prep_fast-food.csv` | **collected.** BYU undergraduates |
 | `dp_vp.csv` | **simulated.** See `simulate-dp-vp.R` |
 | `dorsal.csv` | **simulated.** See `simulate-dorsal.R` |
@@ -44,7 +44,7 @@ teaching archive follow earlier versions of the elicitation and will not run cle
 | file | demand | market | what it exercises |
 |---|---|---|---|
 | `dorsal.csv` | yes/no | single firm | the simplest possible case: one WTP column |
-| `muscle_cola_wqq.csv` | how-many | single firm | the three-anchor elicitation |
+| `muscle-cola-how-many-demand.csv` | how-many | single firm | the three-anchor elicitation |
 | `dp_vp.csv` | yes/no | competitive | two products, two WTPs |
 | `fresh-prep_fast-food.csv` | how-many | competitive | the full four-scenario design |
 
@@ -63,22 +63,21 @@ reservation value and a reporting granularity that coarsens as the number grows,
 puts 83% of nonzero answers on multiples of 5 and 35% on multiples of 25. `simulate-dorsal.R`
 is seeded, so the file and the latent values behind it can both be reproduced.
 
-**`muscle_cola_wqq.csv`** — a protein cola sold through gyms. The three anchors are
-`quantity_at_P0` (units per month if permanently free), `wtp` (the most they would ever
-pay for one), and `quantity` (units per month at that price). Remaining columns are
-segmentation. n = 46, of whom **12 would take none even at zero**.
+**`muscle-cola-how-many-demand.csv`** — a protein cola. The three anchors are `quantity_at_P0`
+(cans per week if permanently free), `wtp` (the most they would pay for one can), and `quantity`
+(cans per week at that price). `rating` is appeal from 1 to 10, and the remaining columns are
+segmentation. n = 24, of whom **2 would pay nothing** and 1 would take none even at zero.
 
-Eleven of those twelve also name a maximum of \$0. The twelfth names \$0.50 and still takes
-none at any price, including free — a respondent who is internally consistent with the
-validation rules and contributes nothing to the curve. Worth knowing before the arithmetic
-disagrees with a hand count.
+Twenty-seven people started the survey. Three neither supplement protein nor aspire to, so the
+screener ended it for them and they are not in the file. One open-ended question was left out.
 
-This is the one dataset that predates the settled elicitation. It was collected while the
-question being tested was quantity at **half** the stated maximum; anchoring at a permanent
-price of zero came later and replaced it, because zero is a price every respondent can
-picture identically and wtp/2 is a different price for every respondent. The abandoned
-`WTP_half` column was dropped from the file on 24 Aug 2026. The other three datasets were
-collected after the design settled and never carried it.
+Twenty-four is a small sample. Use it to check your arithmetic, not as a model of how many
+responses to collect.
+
+**It replaced `muscle_cola_wqq.csv` on 29 Dec 2026.** That file was labeled collected, and its `wtp`
+column was. Its `quantity_at_P0` column was not: it was exactly twice `quantity` for every
+respondent, left over from testing the code. `quantity` was also the answer at a price of \$0.50
+rather than at the respondent's own maximum. Do not use it.
 
 **`dp_vp.csv`** — two travel backpacks, Dorsal Pack and Versa Pack. `dp` and `vp` are the
 respondent's maximum for each, and `security_preference` is a 0–10 attitude item. n = 110.
@@ -123,7 +122,7 @@ them should be recomputed at both ends. Their derivations are in the project not
 | case | period | c (unit cost) | f (commitment) | N (reachable) |
 |---|---|---|---|---|
 | dorsal | per purchase | \$40 – \$60 · mid \$48 | \$10k – \$16k · mid \$12k | 15,000 – 60,000 |
-| muscle cola | per month | \$0.65 – \$0.95 · mid \$0.78 | \$10k – \$20k · mid \$14k | 8,000 – 25,000 |
+| muscle cola | per week | \$0.65 – \$0.95 · mid \$0.78 | \$10k – \$20k · mid \$14k | 8,000 – 25,000 |
 | dp / vp | per purchase | DP \$40–\$60 · VP \$32–\$48 | \$10k – \$16k | 15,000 – 60,000 |
 | fresh prep | per month | \$3.75 – \$5.00 · mid \$4.30 | \$4k – \$7k **per month** | 5,000 – 9,000 |
 

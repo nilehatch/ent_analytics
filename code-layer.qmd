@@ -16,8 +16,9 @@ even grid. The only prompt that reliably produced the right code was one contain
 which point the prompt was doing nothing. So here is the code. Lift a block, change the variable
 names, run it.
 
-**Every block below runs on `muscle-cola.csv`**, the practice dataset used throughout the book: 46
-respondents, a protein cola sold through gyms. The printed numbers are what you should see. If
+**Every block below runs on [`muscle-cola-how-many-demand.csv`](https://ea.nilehatch.com/data/muscle-cola-how-many-demand.csv)**,
+the practice dataset used throughout the book: 24 respondents, a protein cola, quantities in cans
+per week. Twenty-four is enough to check your arithmetic and too few to commit money on. The printed numbers are what you should see. If
 yours differ, the difference is in your setup and it is worth finding before you trust the method
 on data whose answer you do not know.
 
@@ -66,8 +67,8 @@ So the rule is: **a blank means whatever your form made it mean.**
 **And the design rule that makes this nearly moot:** make the valuation questions required, with
 zero explicitly permitted. Then blanks should not occur at all, and any that do came from a branch.
 
-`muscle-cola.csv` has no blanks in these three columns. All 11 respondents who would pay nothing
-typed a zero, so nothing in this appendix depends on the rule above — but your own data will.
+`muscle-cola-how-many-demand.csv` has no blanks in these three columns. Both respondents who would
+pay nothing typed a zero, so nothing in this appendix depends on the rule above — but your own data will.
 
 ::: {.panel-tabset group="language"}
 
@@ -81,7 +82,7 @@ def num(x):
     x = (x or "").strip()
     return float(x) if x else None
 
-rows = list(csv.DictReader(open("muscle-cola.csv")))
+rows = list(csv.DictReader(open("muscle-cola-how-many-demand.csv")))
 cols = ("wtp", "quantity", "quantity_at_P0")
 blanks = {c: sum(1 for r in rows if num(r[c]) is None) for c in cols}
 blanks                                     # {'wtp': 0, 'quantity': 0, 'quantity_at_P0': 0}
@@ -90,11 +91,11 @@ wtp = [num(r["wtp"])            for r in rows]
 q   = [num(r["quantity"])       for r in rows]
 q0  = [num(r["quantity_at_P0"]) for r in rows]
 
-len(rows)                                  # 46
-sum(1 for w in wtp if w <= 0)              # 11  typed zeros, and they stay
-sum(1 for x in q0  if x <= 0)              # 12
-max(wtp)                                   # 3.51
-statistics.median([w for w in wtp if w > 0])   # 1.99
+len(rows)                                  # 24
+sum(1 for w in wtp if w <= 0)              # 2  typed zeros, and they stay
+sum(1 for x in q0  if x <= 0)              # 1
+max(wtp)                                   # 5.0
+statistics.median([w for w in wtp if w > 0])   # 2.5
 ```
 
 ### R
@@ -102,18 +103,18 @@ statistics.median([w for w in wtp if w > 0])   # 1.99
 ```r
 library(dplyr); library(readr); library(tidyr); library(purrr)
 
-d <- read_csv("muscle-cola.csv", show_col_types = FALSE) |>
+d <- read_csv("muscle-cola-how-many-demand.csv", show_col_types = FALSE) |>
   select(wtp, quantity, q0 = quantity_at_P0) |>
   mutate(across(everything(), as.numeric))
 
 # Count the blanks before deciding anything about them.
 summarise(d, across(everything(), ~ sum(is.na(.x))))   # 0, 0, 0 in this file
 
-nrow(d)                  # 46
-sum(d$wtp <= 0)          # 11  typed zeros, and they stay
-sum(d$q0  <= 0)          # 12
-max(d$wtp)               # 3.51
-median(d$wtp[d$wtp > 0]) # 1.99
+nrow(d)                  # 24
+sum(d$wtp <= 0)          # 2  typed zeros, and they stay
+sum(d$q0  <= 0)          # 1
+max(d$wtp)               # 5
+median(d$wtp[d$wtp > 0]) # 2.5
 ```
 :::
 
@@ -213,7 +214,7 @@ def demand_yes_no(wtp):
     return [(p, sum(1 for w in wtp if w >= p)) for p in prices]
 
 yn = dict(demand_yes_no(wtp))
-yn[0.0], yn[1.0], yn[2.0]                  # 46, 32, 15
+yn[0.0], yn[1.0], yn[2.0]                  # 24, 21, 17
 ```
 
 ### R
@@ -228,9 +229,9 @@ demand_yes_no <- function(wtp) {
 yn <- demand_yes_no(d$wtp)
 yn |> filter(price %in% c(0, 1, 2))
 #> price quantity
-#>     0       46
-#>     1       32
-#>     2       15
+#>     0       24
+#>     1       21
+#>     2       17
 ```
 :::
 
@@ -279,9 +280,9 @@ def demand_how_many(rows, prices):
 
 rows      = list(zip(q0, wtp, q))
 prices    = sorted(set(wtp) | {0.0})
-hm_points = demand_how_many(rows, prices)            # the (price, quantity) pairs -- 22 of them
+hm_points = demand_how_many(rows, prices)            # the (price, quantity) pairs -- 10 of them
 hm        = dict(hm_points)                          # the same data, keyed by price for lookups
-[round(hm[p], 1) for p in (0.0, 1.0, 2.0)]           # [1402.0, 997.9, 419.0]
+[round(hm[p], 1) for p in (0.0, 1.0, 2.0)]           # [173.0, 124.6, 68.3]
 ```
 
 ### R
@@ -304,13 +305,13 @@ prices <- sort(unique(c(0, d$wtp)))      # again: their prices, plus zero
 hm <- demand_how_many(d, prices)
 demand_how_many(d, c(0, 1, 2))
 #> price quantity
-#>     0   1402.0
-#>     1    997.9
-#>     2    419.0
+#>     0    173.0
+#>     1    124.6
+#>     2     68.3
 ```
 :::
 
-**Check these three numbers before going further.** 1402.0, 997.9 and 419.0 are what the practice
+**Check these three numbers before going further.** 173.0, 124.6 and 68.3 are what the practice
 data produces. If your figures are close but not equal, the usual causes are blanks read as missing
 instead of zero, respondents dropped for having a maximum of zero, or a price grid of your own
 invention rather than the respondents' own prices.
@@ -388,18 +389,18 @@ pred_sig <- function(p) predict(sig_model, newdata = tibble(price = p))
 ```
 
 `SSlogis` is written for curves that rise, so on demand data `scal` comes back negative
-(here −0.628). That is the curve bending the right way, not an error.
+(here −0.826). That is the curve bending the right way, not an error.
 :::
 
-On the practice data, all three fit the same 22 points:
+On the practice data, all three fit the same 10 points:
 
 | | shape | q at \$1 | q at \$2 |
 |---|---|---|---|
-| linear | slope −447.6, crosses zero at \$3.12 | 949.1 | 501.5 |
-| exponential | A = 2209.9, k = −0.913 | 887.1 | 356.1 |
-| sigmoid | L = 1520.7, midpoint \$1.43 | 1008.5 | 434.9 |
+| linear | slope −37.4, crosses zero at \$4.14 | 117.3 | 79.9 |
+| exponential | A = 286.4, k = −0.918 | 114.4 | 45.7 |
+| sigmoid | L = 204.8, midpoint \$1.34 | 123.4 | 63.7 |
 
-**At \$1 they differ by 121 units — 12% — and at \$2 by 145, which is 29%.** Nothing downstream is
+**At \$1 they differ by 9 cans — 7% — and at \$2 by 34, which is 43%.** Nothing downstream is
 more consequential than this choice, and no fit statistic makes it for you.
 
 ## Goodness of fit, on one scale {#sec-cl-fitquality}
@@ -410,7 +411,7 @@ is easy to get wrong and the error is invisible.
 The exponential was fitted by regressing on `ln Q`, so the R² that falls out of that regression
 describes how well the *logs* line up. It runs far higher than the same model's fit to actual
 quantities and it is not comparable to the linear model's R². On this dataset the log-scale figure
-is **0.913** and the quantity-scale figure is **0.607** — second of three by one measure, last by a
+is **0.957** and the quantity-scale figure is **0.572** — second of three by one measure, last by a
 wide margin on the other. The sigmoid, fitted by non-linear least squares, has no variance
 decomposition at all, so an R² reported for it is descriptive only.
 
@@ -426,9 +427,9 @@ def fit_quality(P, Q, predict):
     return {"r2":   1 - ss_res / ss_tot if ss_tot else float("nan"),
             "rmse": float(np.sqrt((resid ** 2).mean()))}
 
-fit_quality(P, Q, pred_lin)   # r2 0.970  rmse  73.0
-fit_quality(P, Q, pred_exp)   # r2 0.607  rmse 262.5
-fit_quality(P, Q, pred_sig)   # r2 0.993  rmse  34.5
+fit_quality(P, Q, pred_lin)   # r2 0.919  rmse  16.9
+fit_quality(P, Q, pred_exp)   # r2 0.572  rmse  38.8
+fit_quality(P, Q, pred_sig)   # r2 0.998  rmse   2.7
 ```
 
 ### R
@@ -440,14 +441,14 @@ fit_quality <- function(predict_fn, tb) {
     rmse = sqrt(mean(resid^2)))
 }
 
-fit_quality(pred_lin, hm)   # r2 0.970  rmse  73.0
-fit_quality(pred_exp, hm)   # r2 0.607  rmse 262.5   <- not summary(exp_model)$r.squared
-fit_quality(pred_sig, hm)   # r2 0.993  rmse  34.5
+fit_quality(pred_lin, hm)   # r2 0.919  rmse  16.9
+fit_quality(pred_exp, hm)   # r2 0.572  rmse  38.8   <- not summary(exp_model)$r.squared
+fit_quality(pred_sig, hm)   # r2 0.998  rmse   2.7
 ```
 :::
 
-**Report RMSE beside R², in units you recognise.** "Off by 73 units a month on average" is a
-sentence you can argue with; 0.970 is not.
+**Report RMSE beside R², in units you recognise.** "Off by 17 cans a week on average" is a
+sentence you can argue with; 0.919 is not.
 
 **Neither statistic chooses the curve.** Choose on behaviour: does quantity fall as price rises
 everywhere you care about, does the curve stay non-negative, does it say something possible at a
@@ -460,16 +461,18 @@ commitment.
 The same three fits run on a yes/no staircase, with one difference worth knowing in advance.
 
 A logistic needs a flat shoulder at low prices before it bends, so that its ceiling and its bend
-can be told apart. Horizontal summation produces that shoulder. **A yes/no staircase does not** — it
-falls fastest immediately — so the sigmoid is poorly identified there.
+can be told apart. Horizontal summation usually produces that shoulder. A yes/no staircase produces
+it only when few respondents name zero or something close to it.
 
-On this dataset's yes/no curve it converges and looks respectable, R² 0.957, and still gets the
-end that matters wrong: **its ceiling lands at 39.6 when 46 people were observed at a price of
-zero**, understating buyers at the low end by eight. The exponential does worse still, R² 0.165,
-because a head count does not decay exponentially. The linear fit, R² 0.941, is the honest
-description of a staircase.
+This dataset has it. Two of 24 would pay nothing, the sigmoid returns R² 0.991, and **its ceiling
+lands at 23.7 when 24 people were observed at a price of zero.** The linear fit is behind it at R²
+0.957. The exponential does worst, R² 0.510, because a head count does not decay exponentially.
 
-So on yes/no data: fit all three, and expect the plain line to be the one you defend.
+When a large share of respondents name zero, the staircase drops at once, the shoulder disappears,
+and the ceiling can land well away from the head count while R² still looks respectable.
+
+So on yes/no data: fit all three, and **compare the sigmoid's ceiling with the number of people you
+observed at zero before you defend it.** If they disagree, the plain line is the safer description.
 
 ## Look at it {#sec-cl-plot}
 
@@ -526,8 +529,8 @@ all, then those reachable at a cost you can carry, then those you could serve ag
 step is a range, use the low end and say you did.
 
 **`n` is everyone who passed the screen, including the people who would buy nothing.** They are
-evidence about the population, not missing rows. On this dataset 11 of 46 would pay nothing and 12
-would take none even when it is free; rescaling on 35 instead of 46 would overstate demand by 31%
+evidence about the population, not missing rows. On this dataset 2 of 24 would pay nothing and 1
+would take none even when it is free; rescaling on 22 instead of 24 would overstate demand by 9%
 and nothing downstream would reveal it.
 
 ::: {.panel-tabset group="language"}
@@ -535,28 +538,28 @@ and nothing downstream would reveal it.
 ### Python
 
 ```python
-n = len(rows)          # 46
+n = len(rows)          # 24
 N = 5000               # reachable population
-k = N / n              # 108.7
+k = N / n              # 208.3
 
 q_pop = lambda p: max(0.0, pred_sig(p)) * k
-q_pop(1.0)             # 109,621
+q_pop(1.0)             # 25,700
 ```
 
 ### R
 
 ```r
-n <- nrow(d)          # 46 -- everyone screened in, zeros included
+n <- nrow(d)          # 24 -- everyone screened in, zeros included
 N <- 5000             # reachable population, argued down and written out
-k <- N / n            # 108.7
+k <- N / n            # 208.3
 
 q_pop <- function(p) pred_sig(p) * k      # or pred_lin / pred_exp
-q_pop(1)                                   # 109,621 units per month
+q_pop(1)                                   # 25,700 cans per week
 ```
 :::
 
-**Rescale the fitted curve, not the raw points**, and report `k` out loud. A curve built on 46
-people is being multiplied by 109. That number should make you uncomfortable, and the discomfort is
+**Rescale the fitted curve, not the raw points**, and report `k` out loud. A curve built on 24
+people is being multiplied by 208. That number should make you uncomfortable, and the discomfort is
 the correct response.
 
 **Say the assumption every time: the sample behaves like the population.** It is the strongest
@@ -598,7 +601,7 @@ by twelve. Check it before you go further, every time.
 
 ```r
 c_var <- 0.90      # per unit, same period basis as q()
-f_fix <- 8000      # per month, because quantity is per month
+f_fix <- 8000 * 12 / 52   # $8,000 a month is $1,846 a week, because quantity is per week
 ```
 
 ---
@@ -616,7 +619,7 @@ already zero. A grid cannot make that mistake.
 ### Python
 
 ```python
-def profit_curve(q_of_p, c, f, lo=0.0, hi=4.0, step=0.01):
+def profit_curve(q_of_p, c, f, lo=0.0, hi=5.0, step=0.01):
     out, p = [], lo
     while p <= hi:
         out.append((p, (p - c) * max(0.0, q_of_p(p)) - f))
@@ -637,7 +640,7 @@ def read_curve(curve, lo, hi):
 ### R
 
 ```r
-profit_curve <- function(q_of_p, c, f, lo = 0, hi = 4, n = 401) {
+profit_curve <- function(q_of_p, c, f, lo = 0, hi = 5, n = 501) {
   tibble(price = seq(lo, hi, length.out = n)) |>
     mutate(profit = (price - c) * pmax(0, map_dbl(price, q_of_p)) - f)
 }
@@ -653,8 +656,8 @@ read_curve <- function(curve, lo, hi) {
        peak_price = curve$price[i], peak = curve$profit[i])
 }
 
-curve <- profit_curve(q_pop, c_var, f_fix, 0, 4)
-read_curve(curve, 0, 4)
+curve <- profit_curve(q_pop, c_var, f_fix, 0, 5)
+read_curve(curve, 0, 5)
 ```
 :::
 
@@ -671,17 +674,17 @@ under 28% of the price range, **robust** above it.
 ### The shape you chose is now worth real money {#sec-cl-shape-matters}
 
 Run the practice data both ways — same respondents, same `N` of 5,000, same `c` of \$0.90 and `f`
-of \$8,000 a month, price range \$0 to \$4 — and change nothing but the fitted curve:
+of \$8,000 a month (\$1,846 a week), price range \$0 to \$5 — and change nothing but the fitted curve:
 
 | fitted with | peak profit | at price | positive band | reading |
 |---|---|---|---|---|
-| linear | \$51,969 | \$2.01 | \$0.98 – \$3.04 | robust |
-| sigmoid | \$44,941 | \$1.85 | \$0.98 – \$4.00 | robust |
+| linear | \$18,562 | \$2.52 | \$0.98 – \$4.06 | robust |
+| sigmoid | \$12,779 | \$2.07 | \$0.98 – \$5.00 | robust |
 
-Same reading, **\$7,028 of monthly profit apart, at prices 16 cents apart.** And look at the band's
-upper edge: under the line it closes at \$3.04, where fitted quantity reaches zero; under the
-sigmoid it runs to \$4.00, the edge of the range, because a logistic tail still sells 5,859 units a
-month at \$3.50 where the line says nobody buys.
+Same reading, **\$5,783 of weekly profit apart, at prices 45 cents apart.** And look at the band's
+upper edge: under the line it closes at \$4.06, just before fitted quantity reaches zero; under the
+sigmoid it runs to \$5.00, the edge of the range, because a logistic tail still sells 911 cans a
+week at \$4.50 where the line says nobody buys.
 
 Two lessons, and the second is easy to miss.
 
@@ -711,7 +714,7 @@ willingness to pay — and record **the value at which the reading changes**. Th
 output. The ranking by size of effect is not.
 
 ```r
-threshold <- function(vals, build_q, c, f, lo = 0, hi = 4) {
+threshold <- function(vals, build_q, c, f, lo = 0, hi = 5) {
   map_dfr(vals, function(v) {
     r <- read_curve(profit_curve(build_q(v), c, f, lo, hi), lo, hi)
     tibble(value = v, reading = r$reading, peak = r$peak)
@@ -732,7 +735,7 @@ Then sort what you found by **actionability**, not by size of effect:
 **Optimization comes last, and it is the least interesting number in this appendix.** You already
 have it: `peak_price` from `read_curve`. It is reported after feasibility, fragility and
 sensitivity precisely so that it arrives as one fact among several rather than as *the answer*. A
-peak computed from a curve fitted to 46 people and multiplied by 109 is not a price to take to the
+peak computed from a curve fitted to 24 people and multiplied by 208 is not a price to take to the
 bank. The band is what you can defend; the peak is where the band is highest.
 
 ---
