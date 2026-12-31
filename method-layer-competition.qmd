@@ -51,7 +51,7 @@ Then confirm the choice of layer explicitly: *your customers can currently buy [
 
 ## Stage C1 — Design the instrument {#sec-cml-design}
 
-Draft a survey the human will field. Sections in order: screen, context, describe **both** offerings neutrally and comparably, appeal before price, then valuation.
+Draft a survey the human will field. Sections in order: screen, context, describe **both** offerings neutrally and comparably, appeal before price, valuation, and last a few characteristics that might separate one group of customers from another. Never ask for names, contact information, or medical details. Before any responses arrive, record which group the human expects to prefer their product.
 
 Describe the rival factually and without disparagement. A respondent who senses they are being led will answer to please, and the substitution parameters are exactly what that corrupts.
 

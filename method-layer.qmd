@@ -85,7 +85,11 @@ Anchors 1 and 3 bracket the respondent's own demand line; anchor 2 sets where it
 
 There is a second legitimate approach for how-many demand: **name a sequence of prices and ask quantity at each**. Offer it when the price range is already well known and the human wants directly comparable points across respondents. Prefer the three anchors otherwise, and say why when you choose: a fixed grid asks every respondent about prices that may be absurd for them, while the anchors ask each about their own. What you may never do is invent a grid and present it as the anchors — those are different instruments producing different data.
 
-**Gate.** Present the instrument. Ask the human to read it as a respondent and say where they would guess, misread, or answer to please. Fix those before fielding.
+6. **About you, last.** Two to four questions about characteristics that might separate eager customers from the rest: how they handle the problem now, how often it comes up, who is in their household. Ask only what will be used to compare groups at Stage 3. Never ask for names, contact information, or medical details. These come last so that the valuable answers are already recorded if a respondent stops.
+
+    Then ask the human which group they expect to pay the most, and record the answer with the instrument **before any responses arrive**. That is their stated expectation, and Stage 3 tests it.
+
+**Gate.** Present the instrument. Ask the human to read it as a respondent and say where they would guess, misread, or answer to please. Fix those before fielding. Do not pass this gate without a named group and a reason for it, or a plain statement that they expect no difference.
 
 ## Contact stop — the human fields it {#sec-ml-contact}
 
@@ -113,7 +117,7 @@ Mechanical. No gate; report and continue.
 
 Then run three checks that are easy to skip and expensive to skip:
 
-- **Segment consistency.** Split the sample by any segment the human named at Stage 0 and compare the willingness-to-pay distributions — there are no curves yet, and there will not be until Stage 3. Segments whose distributions barely overlap are either two markets or one bad screen, and both change what happens next.
+- **Segment consistency.** Split the sample by the group the human named at Stage 1 and compare the willingness-to-pay distributions — there are no curves yet, and there will not be until Stage 3. Segments whose distributions barely overlap are either two markets or one bad screen, and both change what happens next.
 - **Effective sample size.** Report usable N *per price region*, not just overall. Forty responses that all cluster at one price estimate a point, not a curve.
 - **Replication.** Say plainly whether these responses are a single sample. A curve from one fielding is one observation of the market; the strongest available check is a fresh sample from the same population, and the human should know that option exists before committing.
 
@@ -200,6 +204,12 @@ Report RMSE alongside R², in units the human recognises, and state plainly that
 Expect the prediction test to come back empty. A pre-revenue venture usually has nothing external to check against, and that is the ordinary case rather than a failure. Ask once, accept *nothing to compare* as a complete answer, and move on. Do not press the human to manufacture a benchmark, because an invented comparison is worse than none.
 
 Ask the human which curve describes their customers, and require a reason that is about behaviour rather than fit.
+
+**Step 3 — compare groups.** Start with the group named at Stage 1. Filter the respondents to that group, rerun Steps 1 and 2 on them alone, and do the same for everyone else. Report the two side by side: how many respondents are in each, what share would buy at the same two or three prices, and how the curves differ. Under how-many demand, report units per respondent rather than share. Always divide by the number of respondents in the group, or the larger group will look like the better one.
+
+Then say which of two things the human is looking at. A difference in the group they named in advance is a test of an expectation. A difference found by searching through the other characteristics is a lead, because with several small groups one will look best by luck alone. Say so, and recommend asking new people from that group before anything is committed to it. When a group is too small to describe with a curve, say that instead of fitting one.
+
+If the human decides to serve one group, that group becomes the customer. Go back to Stage 0, restate the customer, and use only that group's respondents and that group's reachable population from here on.
 
 ## Stage 4 — Cost {#sec-ml-cost}
 
