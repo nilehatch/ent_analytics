@@ -76,7 +76,7 @@ Draft a survey the human will field. Sections, in order — the order matters, b
 **If how-many:** ask the three anchors. They are the book's own elicitation and must be asked in this order:
 
 > 1. If [unit] were permanently free, how many would you take per [period]?
-> 2. What is the most you would ever pay for one?
+> 2. What is the most you would pay per [unit]?
 > 3. At that price, how many would you take per [period]?
 
 **Branch past anchor 3 when anchor 2 is zero, and set it equal to anchor 1.** A respondent who says they would take three when it is free and then says they would pay nothing has already answered the third question: at a price of zero the quantity is the free quantity. Asking again invites a contradiction that the analysis then has to adjudicate. Specify that branch in the instrument, and say that a blank produced by it means zero — a blank from an optional question the respondent simply skipped does not, and those two must not be read the same way.
