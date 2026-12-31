@@ -364,7 +364,7 @@ What changes the outcome is changing the game, and the honest list of ways to do
 
 **Change the move.** Most redistributive moves have an expanding cousin. Comparative advertising and category advertising cost about the same and land in completely different games. If you are about to spend on something that only moves customers, ask what the version that grows the market would cost.
 
-**Do not play, when declining is open to you.** If a move only pays when the rival sits still, and the rival can see the same arithmetic you can, the expected outcome is the one where both of you spent. A true dilemma does not offer this exit, because there the move pays whatever the rival does and sitting out alone leaves you worse off still. Where it is offered, declining is a genuine choice and it is usually invisible, because the case for spending is loud and the case against is a calculation nobody presents.
+**Stay out of the game.** The best time to escape a dilemma is before you are in it. If an industry looks attractive today and nothing will keep others from entering, look ahead to the margins after they arrive. If those margins are not worth having, do not enter. Once you are in, holding back while your rival does not only makes you worse off.
 
 **Change the payoffs.** This is the one that genuinely works and it is the subject of the next chapter. Changing only what the rival expects does nothing, because in a dilemma its best move is the same whatever it expects of you. Firms escape by making commitments that change what one of them will want to do, or that tie one firm's move to the other's, which is a different move from playing the game well.
 
