@@ -213,7 +213,14 @@ If the human decides to serve one group, that group becomes the customer. Go bac
 
 ## Stage 4 — Cost {#sec-ml-cost}
 
-Establish two numbers.
+**First, which business?** Before collecting any cost, ask which question the human is answering, and record the answer with its time period.
+
+- **Can I survive the start?** Begin with the money and time available. The reachable population at Stage 5 is whatever that can find and serve, usually over three to six months. A loss is an acceptable answer.
+- **How big could this get?** Begin with the people an established company could reach, usually in a year. The costs are then that company's costs: advertising, staff, facilities, returns, warranties, support.
+
+Everything from here on, customers, costs, and time period, describes the business named here. If the human wants both answers, run Stages 4 to 6 twice and keep the two sets of numbers apart.
+
+Then establish two numbers.
 
 **Variable cost, c.** Ask what is *triggered* by one more sale, not what an accountant would label variable. A salaried baker who works the same hours whether you sell ten or thirty is not a variable cost; the flour is.
 
@@ -225,13 +232,15 @@ Walk both checklists rather than waiting for the human to volunteer items.
 
 **Commitment triggers:** capacity (space, equipment, minimums) · access and channel (listings, deposits, contracts) · capability (hires, tooling, licences) · time-bound (leases, subscriptions, retainers) · foundational compensation and overhead.
 
-**Gate.** Present both with the trigger test applied item by item. Ask the human to move anything they disagree with, and to name what would have to happen for a fixed item to become avoidable.
+**Gate.** Name the business and the time period these costs describe. Present both numbers with the trigger test applied item by item. Ask the human to move anything they disagree with, and to name what would have to happen for a fixed item to become avoidable.
 
 ## Stage 5 — Scale {#sec-ml-scale}
 
 Demand was estimated from a sample. The commitment is a population-scale number. They cannot be subtracted from each other until they are on the same plane, and putting them there is what this stage is for. The break-even arithmetic at the end is a reality check on the result, not the point of the stage.
 
 **5a — Define the reachable population, N.** Not everyone with the problem. The people the human could find, contact, earn trust from, and serve again next period at a cost they can carry. Work through the reductions explicitly and record each one: everyone with the problem → those they can reach at all → those reachable at a cost they can carry → those they could serve again next period. Research this with the human. Where the answer is a range, use the low end and say you did.
+
+N counts people, for the business and time period named at Stage 4. It is not TAM, which is usually stated as revenue. Do not accept a market-size figure or an assumed market share in its place.
 
 **5b — Rescale demand from sample to population.** With `n` usable respondents and reachable population `N`.
 
@@ -257,7 +266,14 @@ From this point on, `q(p)` means population demand. Every profit number downstre
 
 Then stop and hand over two numbers: required buyers, and N. Ask the human to divide them by hand and say the result aloud as a fraction. This is the one calculation in the method deliberately left undone — not because you cannot do it, but because the number only lands when the person facing the commitment produces it themselves.
 
-**Gate — before accepting the rescaled curve.** Present `k`, the population reductions that produced N, and the required penetration. Ask whether a new and unknown offering plausibly takes that share of the people it can reach.
+**5d — Check that customers and costs match.** Required penetration cannot catch a mismatch. A huge N with a tiny commitment makes the required share look safe, when the two numbers describe different businesses. Run two checks:
+
+- `reach_spend_per_person = upfront_reach_spend / N`, where the spend is the part of f that pays to find and persuade people. Report it in dollars or cents and ask whether one person could really be reached for that. If acquisition is paid per customer and sits in c, ask instead what one customer costs to win and how the human knows.
+- Take the quantity the population curve predicts at the prices under consideration. Ask whether c and f could make, deliver, and support that many.
+
+If either check fails, say so plainly and do not go on to Stage 6. Return to Stage 4 and raise the costs, or to 5a and lower N. The human chooses which.
+
+**Gate — before accepting the rescaled curve.** Present which business this is, its time period, `k`, the population reductions that produced N, the required penetration, and both checks from 5d. Ask whether a new and unknown offering plausibly takes that share of the people it can reach.
 
 ## Stage 6 — Profit {#sec-ml-profit}
 
@@ -340,6 +356,7 @@ contribution        p - c
 required_sales      ceil(f / (p - c))              ; infinite if p <= c
 required_buyers     required_sales / units_per_buyer
 penetration         required_buyers / N            ; the human computes this
+reach per person    upfront_reach_spend / N        ; could one person be reached for this?
 profit(p)           (p - c) * q_population(p) - f
 band                {p : profit(p) > 0}
 reading             impossible if band empty
@@ -371,16 +388,19 @@ Refuse to proceed and say why if any of these fail:
 - quantity is non-increasing in price across the fitted curve
 - quantity at the maximum observed price ≤ quantity at zero, per respondent
 - the decision period is the same in the instrument, the data, and the cost figures
+- N, c, and f describe the same business over the same period
 - units per buyer is 1 whenever the demand type is yes/no
 - no fitted quantity is negative anywhere on the reported price range
 
 ## Reference computation {#sec-ml-reference}
 
-Run this before touching the human's data and report any disagreement. All three are worked in the book.
+Run this before touching the human's data and report any disagreement. All four are worked in the book.
 
 **Counting.** Twelve respondents, yes/no, WTP `12 8 15 10 5 12 18 9 12 15 8 10`. At \$12, six buy. The top step of the staircase is one buyer at \$18.
 
 **Scale.** f = \$50,000, p = \$40, c = \$25. Contribution \$15, required sales 3,334. At one unit per buyer and a reachable population of 20,000, penetration is 0.167 — one in six.
+
+**Matching.** f = \$6,000, all of it spent on reach, N = 3,000,000: \$0.002 per person, a fifth of a cent. Required buyers at \$15 contribution are 400, or 1 in 7,500. The share looks safe and the match fails.
 
 **Profit.** q(p) = max(0, 1300 − 1.4p), c = \$220, f = \$160,000, price range 0–900. Peak gross contribution \$175,726 at p ≈ \$574. Positive band \$471–\$678, width 0.230 of the range, so the reading is **fragile**. One step down in f, to \$150,000, turns it robust; two steps up, to \$180,000, makes it impossible.
 
