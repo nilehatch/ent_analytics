@@ -6,7 +6,7 @@ subtitle: "The procedure your AI runs when your price and theirs move together"
 
 This appendix is not written for you either. It is the second of two machine-readable procedures, and it is the one to use when a named rival is close enough that your price and theirs move together.
 
-**Field this instrument instead of the other one, not after it.** The two collect different evidence. The single-firm layer elicits what a customer would pay for your offering; this one asks about your offering *and* a rival's at the same time, under four price conditions, and no scenario in it ever removes the rival. That is deliberate — it is what allows substitution to be measured — and it means single-firm demand cannot be recovered from competitive data, or the reverse. Choose the instrument before you field anything, because you cannot convert one into the other afterwards.
+**Field this instrument instead of the other one, not after it.** The two collect different evidence. The single-firm layer elicits what a customer would pay for your offering; this one asks about your offering *and* a rival's at the same time, and the rival is present throughout. That is deliberate — it is what allows substitution to be measured — and it means single-firm demand cannot be recovered from competitive data, or the reverse. Choose the instrument before you field anything, because you cannot convert one into the other afterwards.
 
 **Reading the single-firm layer first is a different matter, and a good idea.** It is the simpler machinery and this one is built on top of it. The restriction is on fielding twice, not on learning in order.
 
@@ -60,7 +60,7 @@ Describe the rival factually and without disparagement. A respondent who senses 
 > What is the most you would pay for [Product A] per [period]?
 > What is the most you would pay for [Product B] per [period]?
 
-**Quantity, under four price conditions.** These are the book's own design and the order matters. Ask them for A, then repeat the same four for B, using each respondent's own two WTP values as the price levels:
+**How-many demand: quantity, under four price conditions.** These are the book's own design and the order matters. Ask them for A, then repeat the same four for B, using each respondent's own two WTP values as the price levels:
 
 > 1. If A were permanently free and B were also permanently free, how many A per [period]?
 > 2. If A cost [their WTP for A] and B were free, how many A?
@@ -69,7 +69,11 @@ Describe the rival factually and without disparagement. A respondent who senses 
 
 Eight responses per respondent. The design varies the two prices **independently**, which is the whole point: if both prices always move together you cannot separate own-price sensitivity from substitution, and no amount of data will fix it afterwards. Never replace these with scenarios that feel more realistic — realistic co-movement destroys identification.
 
-Under yes/no demand the quantity questions become would-you-buy questions, answered for each of the four conditions.
+**Yes/no demand: one choice, at two real prices.** Do not ask the four conditions. A respondent who buys at most one unit has already answered them by stating two maxima, and the whole demand surface is built from those two numbers at C3. Ask this instead, after both willingness-to-pay questions:
+
+> If A cost [the price the human expects to charge] and B cost [the rival's actual price], which would you buy: A, B, or neither?
+
+Fix both prices before fielding and show every respondent the same pair. This question does not build the curve. It tests the rule that does.
 
 **Gate.** Present the instrument. Ask the human to answer it as a respondent and say where they would guess, misread, or answer to please. Fix those before fielding.
 
@@ -86,8 +90,8 @@ On how many responses are enough, the honest answer is that it depends on how th
 Mechanical, plus two checks specific to this design.
 
 - Reconcile unit and period against C0, for **both** products.
-- Flag and report, never silently remove: quantity rising with own price, quantity falling when the rival's price rises, straight-lining across all four conditions, duplicates.
-- **Check the two monotonicities, not a single maximum.** For the focal product, quantity should fall as its own price rises and rise as the rival's does, which gives four pairwise comparisons per respondent:
+- Flag and report, never silently remove: quantity rising with own price, quantity falling when the rival's price rises, straight-lining across all four conditions, duplicates. Under yes/no demand, only duplicates and implausible maxima apply.
+- **Under how-many demand, check the two monotonicities, not a single maximum.** For the focal product, quantity should fall as its own price rises and rise as the rival's does, which gives four pairwise comparisons per respondent:
 
     ```
     own price up, rival free      qA_00 >= qA_A0
@@ -150,7 +154,9 @@ def q_yes_no(respondents, p_own, p_riv):
     return total
 ```
 
-**Be clear about what this rule does and does not do.** It *imposes* a substitution structure rather than measuring one. The respondent is assumed to take whichever product leaves them the larger positive surplus, and `d` then follows from the joint distribution of the two valuations together with that assumption — no answer anyone gave about the rival's price enters the calculation at all. **The four would-you-buy answers collected at C1 are the measurement, and their role here is to test this rule rather than to feed it.** A respondent whose condition 1 answer contradicts their own two stated maxima has told you the surplus assumption does not describe them. Report the share who do, and present a `d` obtained this way as a modelled quantity rather than an observed one.
+**Be clear about what this rule does and does not do.** It *imposes* a substitution structure rather than measuring one. The respondent is assumed to take whichever product leaves them the larger positive surplus, and `d` then follows from the joint distribution of the two valuations together with that assumption — no answer anyone gave about the rival's price enters the calculation at all. **The one choice collected at C1 tests this rule and never feeds it.** At the two prices shown, compute what the rule predicts for each respondent from their own two maxima, and compare it with what they chose. Report two numbers: the share of respondents the rule got right, and the predicted against the actual share choosing A, B, and neither. Present a `d` obtained this way as a modelled quantity rather than an observed one.
+
+Agreement here says the rule describes these respondents. It does not say the sample describes the market, because the same people supplied both the curve and the check. Only new respondents, asked at a price fixed in advance, can test that.
 
 **Build the surface at the prices respondents named**, not on a grid you invent: the distinct willingness-to-pay values for each product, which is where the evidence is. An evenly spaced grid weights the sparse tail as heavily as the dense middle and moves the answer — on the shipped yes/no data a \$25 grid moves one firm's equilibrium price up about 3% and the other's down about 2%.
 
@@ -294,7 +300,7 @@ Refuse to proceed and say why if any of these fail:
 
 - both `b` terms positive, and both `d` terms non-negative
 - `stability = (d_A/2b_A)·(d_B/2b_B) < 1`
-- the two monotonicities hold for most respondents: quantity falls as own price rises, and rises as the rival's does. The maximum cell is own-free-rival-priced, not both-free.
+- under how-many demand, the two monotonicities hold for most respondents: quantity falls as own price rises, and rises as the rival's does. The maximum cell is own-free-rival-priced, not both-free.
 - prices used as levels are each respondent's own stated WTP, not a grid you chose
 - the decision period is identical in the instrument, the data, and both cost structures
 - `p_i > c_i` at any equilibrium you report as viable

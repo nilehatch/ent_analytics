@@ -41,7 +41,7 @@ produces, and a single-firm study cannot see it at all.
 
 ## What you need {#sec-clc-data}
 
-Ten numeric columns, one row per respondent. The four-scenario design asks each respondent about
+For how-many demand, ten numeric columns, one row per respondent. The four-scenario design asks each respondent about
 both products under four price combinations — both free, yours priced, theirs priced, both priced —
 which gives the four corners of a box.
 
@@ -53,8 +53,9 @@ which gives the four corners of a box.
 | `qA_0B`, `qB_0B` | quantities when **theirs is at their maximum**, yours free |
 | `qA_AB`, `qB_AB` | quantities when **both are at their maximums** |
 
-For yes/no demand the two willingness-to-pay columns are enough on their own; the quantity
-scenarios are not needed.
+For yes/no demand the two willingness-to-pay columns are enough to build the demand system; the
+quantity scenarios are not needed. One further column, which product they would choose at two stated
+prices, tests the result and is never used to build it.
 
 ::: {.panel-tabset group="language"}
 
