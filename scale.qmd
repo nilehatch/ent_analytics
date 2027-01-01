@@ -36,9 +36,9 @@ This is also why the chapter sits here rather than earlier. With no commitments,
 
 It is worth saying plainly that this is not market sizing in the usual sense. We are not estimating a share of an imagined market or forecasting growth, which is the move [the chapter on the familiar tools](familiar-tools.qmd) took apart. We start from demand you learned, costs you chose, and commitments you are considering, and then ask whether a large enough reachable population exists to support them. Scale here is a test rather than an aspiration.
 
-So the population in this chapter is not TAM. TAM is usually stated as revenue, the money that would come in if everyone in the market bought, and it helps you decide only when you can say what share of it you would win. The population here is a count of people you could reach. How many of them buy, and at what price, is estimated from your demand curve rather than assumed. SAM comes closer, because it leaves out the customers you could not serve, but it still does not tell you how many would buy.
+So the population in this chapter is not TAM. People use TAM in two ways. Some mean the money already being spent in an existing market, which says little about a product that creates a new one. Others mean the money that would come in if every possible customer bought, which leaves out the question of price. Either way, you still have to guess what share you would win. The population here is a count of people you could reach. How many of them buy, and at what price, is estimated from your demand curve rather than assumed. SAM comes closer, because it leaves out the customers you could not serve, but it still does not tell you how many would buy.
 
-<!-- TAM as revenue at 100% share: https://adapty.io/blog/markdown/tam-sam-som.md ; customers x average revenue: https://blog.logrocket.com/product-management/total-addressable-market-tam-definition-how-to-calculate (both read as search results, 1 Jan 2027) -->
+<!-- TAM as revenue at 100% share: https://adapty.io/blog/markdown/tam-sam-som.md ; customers x average revenue: https://blog.logrocket.com/product-management/total-addressable-market-tam-definition-how-to-calculate (both read as search results, 1 Jan 2027). TAM as existing spending, and the objection to it: Gurley on Damodaran's Uber valuation, https://abovethecrowd.com/2014/07/11/how-to-miss-by-a-mile-an-alternative-look-at-ubers-potential-market-size/ -->
 
 ## Existing Is Not Being Reachable
 
@@ -265,6 +265,8 @@ Take the product from the last section, priced at \$40 with a variable cost of \
 The first two columns are the same product and the same demand curve, and both are worth knowing. The third takes its customers from one and its costs from the other. Look at the last row: the mistake needs the smallest share of its customers to buy, so it looks like the safest of the three. A huge population makes any small commitment look safe. The break-even share cannot catch this. You have to.
 
 What catches it is one more division. Take what you plan to spend reaching people and divide it by the number of people you claim to reach. Even if the whole \$6,000 went to advertising, the third column would have a fifth of a cent for each person. If you could not reach one person for that, you cannot reach three million.
+
+If you are talking to an investor, the middle column translates into the terms they use. Three million people at \$40 a year is a SAM of \$120 million. The demand curve says 150,000 of them buy, which is \$6 million in revenue. That number takes the place of SOM, and it came from customers rather than from an assumed share. After the costs of an established company, \$450,000 of it is profit.
 
 The large answer carries two cautions. It is a destination, and it leaves out the years and the money it takes to arrive. Someone deciding whether to leave a job needs both numbers, the profit at the end and the losses on the way, and so does an investor. It also leans harder on your evidence, because the same few dozen answers are now being multiplied by a much larger $\mathsf{k}$.
 
