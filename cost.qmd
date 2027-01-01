@@ -35,7 +35,9 @@ The first cost question worth asking is deceptively plain.
 
 > *What has to happen, operationally, for one more customer to be served?*
 
-Not what should happen in a mature company, and not what might happen eventually. What actually happens now, given how you have designed this. If somebody buys and almost nothing happens, your variable cost is near zero. If a great deal happens, the cost is real even when you cannot yet price it precisely.
+Answer it for the business you are asking about. If the question is whether you can survive the first six months, that means what actually happens now, given how you have designed this, and not what might happen eventually. If the question is how large this could become, it means what happens inside the established company that serves that many people. Both are fair questions. What you cannot do is take the costs from one and the customers from the other, and [the next chapter](scale.qmd#sec-scale-match) shows what happens when you try.
+
+If somebody buys and almost nothing happens, your variable cost is near zero. If a great deal happens, the cost is real even when you cannot yet price it precisely.
 
 ::: {.column-margin .def-margin}
 **Variable cost** — any cost triggered by serving one more unit of demand, whatever an accountant would call it.

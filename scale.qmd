@@ -36,6 +36,10 @@ This is also why the chapter sits here rather than earlier. With no commitments,
 
 It is worth saying plainly that this is not market sizing in the usual sense. We are not estimating a share of an imagined market or forecasting growth, which is the move [the chapter on the familiar tools](familiar-tools.qmd) took apart. We start from demand you learned, costs you chose, and commitments you are considering, and then ask whether a large enough reachable population exists to support them. Scale here is a test rather than an aspiration.
 
+So the population in this chapter is not TAM. TAM is usually stated as revenue, the money that would come in if everyone in the market bought, and it helps you decide only when you can say what share of it you would win. The population here is a count of people you could reach. How many of them buy, and at what price, is estimated from your demand curve rather than assumed. SAM comes closer, because it leaves out the customers you could not serve, but it still does not tell you how many would buy.
+
+<!-- TAM as revenue at 100% share: https://adapty.io/blog/markdown/tam-sam-som.md ; customers x average revenue: https://blog.logrocket.com/product-management/total-addressable-market-tam-definition-how-to-calculate (both read as search results, 1 Jan 2027) -->
+
 ## Existing Is Not Being Reachable
 
 A population can exist and still be useless to you.
@@ -75,6 +79,10 @@ So look at $\mathsf{k}$ before you look at anything it produced. A curve built o
 One more distinction, and it is the one that trips up otherwise careful people.
 
 Adoption is a customer-level decision: whether this person, facing this price, says yes. It is governed by demand, and your demand curve already contains it. Penetration is an aggregate outcome: what fraction of a population ends up adopting. It is the cumulative result of awareness, access, timing, trust, substitutes, and eventually competition, and none of that appears in a demand curve.
+
+::: {.column-margin .def-margin}
+**Penetration** — the share of the people you can reach who end up buying. Market share is something else: your part of everything sold in a market, by you and your competitors.
+:::
 
 Fixed costs do not care who adopts. They care how many do.
 
@@ -218,7 +226,7 @@ ${contrib <= 0
             number for something new.</span>`
         : penReq > 0.05
           ? ` <span style="color:#8A6A12">Demanding, and worth being honest about.</span>`
-          : ` <span style="color:#1B6E45">Modest relative to the population.</span>`}</p>`}
+          : ` <span style="color:#1B6E45">Modest, if this commitment can really reach that many people.</span>`}</p>`}
 </div>`
 ```
 
@@ -228,19 +236,54 @@ Notice also what the calculation is not. It is not a forecast. Nobody is claimin
 
 Which reframes the question you should be asking. Not *is this a big market*, which invites the answer you want, but *is it plausible that this many reachable people will adopt, at a price that clears cost, in time to cover what I have already committed to?* You can hold that against what you know about reach and trust and how new the idea is, and get an answer you would be willing to defend.
 
+## Customers and Costs Must Match {#sec-scale-match}
+
+That calculation has a blind spot. Imagine a product that every adult woman could buy, so the population is tens of millions. You have not launched yet, and running the business costs you about \$150 a month. Put those two numbers together and the business looks wildly profitable, and the share of those women who must buy is close to nothing.
+
+Neither number is wrong. They describe different businesses. One is a national company, and the other is one person getting started on \$150 a month. Spread \$150 across thirty million people and you have a small fraction of a penny to find each one, tell them about the product, and persuade them it works.
+
+*The customers, the costs, and the time period have to describe the same business.*
+
+There are two honest ways to make them match, and they answer different questions.
+
+**Can I survive the start?** Begin with the costs. You have this much money and this many months, so how many people can that reach? The population is whatever the budget can find and serve, and it will be small. The answer may well be a loss. That is not a failure of the analysis, because what you need to know is whether you can afford the loss and whether it gets you to the next stage.
+
+**How big could this get?** Begin with the population. You are deciding whether this could replace your job, or showing an investor why it deserves their money, and a three-month budget cannot answer either one. Use the people an established company could reach, and then charge yourself for being that company: the advertising, the staff, the warehouse, the returns, the warranties, the customer service.
+
+Take the product from the last section, priced at \$40 with a variable cost of \$25, and suppose the demand curve says one person in twenty buys at that price.
+
+| | Surviving the start | The established business | The mistake |
+|---|---:|---:|---:|
+| Time period | six months | one year | never stated |
+| People reached | 4,000 | 3,000,000 | 3,000,000 |
+| Buyers, one in twenty | 200 | 150,000 | 150,000 |
+| Contribution, at \$15 each | \$3,000 | \$2,250,000 | \$2,250,000 |
+| Fixed cost | \$6,000 | \$1,800,000 | \$6,000 |
+| Profit | −\$3,000 | \$450,000 | \$2,244,000 |
+| Share who must buy to break even | 1 in 10 | 1 in 25 | 1 in 7,500 |
+
+The first two columns are the same product and the same demand curve, and both are worth knowing. The third takes its customers from one and its costs from the other. Look at the last row: the mistake needs the smallest share of its customers to buy, so it looks like the safest of the three. A huge population makes any small commitment look safe. The break-even share cannot catch this. You have to.
+
+What catches it is one more division. Take what you plan to spend reaching people and divide it by the number of people you claim to reach. Even if the whole \$6,000 went to advertising, the third column would have a fifth of a cent for each person. If you could not reach one person for that, you cannot reach three million.
+
+The large answer carries two cautions. It is a destination, and it leaves out the years and the money it takes to arrive. Someone deciding whether to leave a job needs both numbers, the profit at the end and the losses on the way, and so does an investor. It also leans harder on your evidence, because the same few dozen answers are now being multiplied by a much larger $\mathsf{k}$.
+
+With those stated, the large question is a legitimate use of everything in this book. It is not the market-share guess we took apart earlier. The demand came from customers, and the population has been charged for.
+
 Scale, then, is not a strategy. It is not chosen because you want to grow. It is inherited from the commitments you make, and it never rescues a sale that loses money. More buyers can spread a commitment, and if each one costs more than they pay, more of them only makes the loss larger.
 
 ::: {.threshold}
 **Before you accept a population curve**
 
-Every profit number in the rest of this book is computed on the rescaled curve rather than the one you fitted. Four things before it goes forward.
+Every profit number in the rest of this book is computed on the rescaled curve rather than the one you fitted. Five things before it goes forward.
 
 - **Say $\mathsf{k}$ out loud.** Multiplying by twelve and multiplying by twelve thousand are different acts, and only one of them is defensible from forty interviews.
 - **Say who is in $\mathsf{n}$**, including how many of them would buy nothing at any price. If you cannot say how many zeros you had, you do not know what you divided by.
 - **Say the reductions that produced $\mathsf{N}$**, in order, and name the ones where you took the low end of a range.
+- **Say which business this is**, the one you can afford to start or the one it could become, and show that the customers, the costs, and the time period all belong to it.
 - **Say the required penetration as a fraction**, not a percentage. One in six and 16.7% are the same number, and only one of them is hard to say without flinching.
 
-If you cannot do all four, what you have is a larger sample rather than a market.
+If you cannot do all five, what you have is a larger sample rather than a market.
 :::
 
 ## Putting It to Work
